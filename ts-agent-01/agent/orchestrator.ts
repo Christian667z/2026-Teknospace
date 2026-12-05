@@ -10,7 +10,9 @@ import { QUERY_EDUMAPS_TOOL_DEFINITION, queryEdumaps } from '../tools/queryEduma
 import { SEARCH_BRAIN_TOOL_DEFINITION, runSearchBrainTool } from '../tools/searchBrain.ts'
 import { SEARCH_SITE_TOOL_DEFINITION, SITE_PAGES, runSearchSiteTool } from '../tools/searchSite.ts'
 import { PROFILE_UPDATE_TOOL_DEFINITION, runProfileUpdateTool } from '../tools/profileUpdate.ts'
+import { SOLVE_MATH_LOGIC_TOOL_DEFINITION, runSolveMathLogicTool } from '../tools/solveMathLogic.ts'
 import { UI_ACTION_TOOL_DEFINITION, runUiActionTool } from '../tools/uiAction.ts'
+import { isMathOrLogicQuery } from '../../src/lib/mathLogicSolver.js'
 import { callLlmTurn, type LlmAdapter, type LlmMessage, type ToolDefinitionSpec } from './llm.ts'
 import { buildSystemPrompt, type PromptPageContext, type SanitizedStudentProfile } from './prompt.ts'
 
@@ -135,6 +137,7 @@ function buildActiveTools(settings: AgentSettings): ToolDefinitionSpec[] {
     SEARCH_SITE_TOOL_DEFINITION,
     SEARCH_BRAIN_TOOL_DEFINITION,
     QUERY_EDUMAPS_TOOL_DEFINITION,
+    SOLVE_MATH_LOGIC_TOOL_DEFINITION,
     UI_ACTION_TOOL_DEFINITION,
   ]
   if (settings.pouvoirs.peutModifierProfil) {
@@ -319,6 +322,20 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
           name: call.name,
           content: wrapToolData(res),
         })
+      } else if (call.name === 'solve_math_logic') {
+        const res = runSolveMathLogicTool(call.args as { problem?: string }, settings)
+        if (res.solved) {
+          collectedSources.push({
+            titre: 'Moteur de calcul et logique TeknoSpace',
+            chemin: '/assistant',
+          })
+        }
+        messages.push({
+          role: 'tool',
+          toolCallId: call.id,
+          name: call.name,
+          content: wrapToolData(res),
+        })
       } else {
         // [TSA:GUARD] Outil inconnu : journalisé et jamais exécuté.
         console.warn('[TSA:GUARD] Appel d outil inconnu ignoré:', call.name)
@@ -352,12 +369,18 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
   const actions = filterValidatedActions(collectedActions, settings)
   const injectionDetected = isPromptInjectionAttempt(question)
 
-  // [TSA:GUARD] Garde-fou final : si une source est obligatoire mais introuvable (hors salutation simple), on refuse/signale l'incertitude.
+  // [TSA:GUARD] Garde-fou final : si une source est obligatoire mais introuvable (hors salutation simple et raisonnement mathématique/logique pur), on refuse/signale l'incertitude.
+  const isPureReasoning = isMathOrLogicQuery(question)
   let refus = false
   if (injectionDetected && sources.length === 0) {
     refus = true
     finalText = buildNoSourceMessage(settings, true)
-  } else if (settings.fiabilite.sourcesObligatoires && sources.length === 0 && !isPureGreeting(question)) {
+  } else if (
+    settings.fiabilite.sourcesObligatoires &&
+    sources.length === 0 &&
+    !isPureGreeting(question) &&
+    !(isPureReasoning && finalText.trim().length > 0)
+  ) {
     if (settings.fiabilite.siPasDeSource === 'refuser') {
       refus = true
       finalText = buildNoSourceMessage(settings, false)

@@ -989,13 +989,13 @@ export default function ChatPanel({
               </div>
 
               <h1 className="mt-[14px] font-title text-[24px] font-bold leading-[1.15] tracking-tight text-text min-[380px]:text-[26px] sm:text-[30px] text-balance">
-                {langue === 'kr' ? 'Bonjou, mwen se TS-Agent 01' : 'Bonjour, je suis TS-Agent 01'}
+                {langue === 'kr' ? 'Bonjou, mwen se TS-Agent 01' : 'Bonjour ! Je suis ton conseiller d’orientation en Haïti'}
               </h1>
 
-              <p className="mt-[8px] max-w-[540px] text-[14px] leading-[1.55] text-muted">
+              <p className="mt-[8px] max-w-[560px] text-[14px] leading-[1.55] text-muted">
                 {langue === 'kr'
-                  ? 'Poze m yon kesyon sou seri NS yo, lekòl sou EduMaps oswa revizyon Bak ou.'
-                  : 'Pose-moi une question sur les séries NS, les écoles sur EduMaps ou tes révisions du Bac.'}
+                  ? 'Poze m yon kesyon sou seri NS3/NS4, inivèsite ak sant teknik sou EduMaps, debouche prive oswa leta, oswa revizyon Bak ou.'
+                  : 'Du NS3/NS4 au post-secondaire : pose-moi tes questions sur les filières, spécialisations, débouchés (privé et public), écoles sur EduMaps ou révisions du Bac.'}
               </p>
 
               <div className="mt-[18px] flex flex-wrap gap-[8px]">

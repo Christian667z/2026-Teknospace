@@ -1006,9 +1006,9 @@ const frBase = {
     open: 'Ouvrir l’assistant',
     close: 'Fermer l’assistant',
     welcomeFr:
-      'Bonjour et bienvenue ! Je suis Edupath AI, ton assistant d’orientation scolaire et professionnelle. Je suis là pour t’aider à explorer des parcours adaptés à tes intérêts et à tes projets, sans choisir à ta place. Parle-moi de ton niveau scolaire et de ce que tu aimes.',
+      'Bonjour et bienvenue ! Je suis ton conseiller d’orientation scolaire et professionnelle spécialisé dans le système éducatif haïtien (NS3, NS4 et post-secondaire). Je peux t’aider à explorer des filières, spécialisations, débouchés dans le secteur privé ou public et formations complémentaires, sans décider à ta place. Quel est ton niveau et quel domaine t’intéresse ?',
     welcomeHt:
-      'Bonjou, byenveni ! Mwen se Edupath AI, asistan ou pou oryantasyon lekòl ak metye. Mwen la pou ede ou eksplore chemen ki koresponn ak enterè ou ak pwojè ou, san deside pou ou. Pale m de nivo lekòl ou ak sa ou renmen.',
+      'Bonjou, byenveni ! Mwen se Edupath AI, konseye oryantasyon lekòl ak metye an Ayiti (NS3, NS4 rive nan nivo siperyè ak fòmasyon pwofesyonèl). Mwen la pou ede w konprann seri yo, espesyalizasyon yo ak debouche nan sektè prive ak leta, san deside pou ou. Ki nivo lekòl ou ye ak ki domèn ou renmen ?',
     privacyNotice:
       'Ne saisis pas de données personnelles sensibles : pas de nom complet, téléphone, adresse ni email. Tes messages sont transmis à un fournisseur d’IA ; la confidentialité absolue n’est pas garantie.',
     tryAsk: 'Tu peux commencer par',
@@ -1042,10 +1042,10 @@ const frBase = {
     thinking: 'L’agent réfléchit…',
     liveSources: 'Pages consultées en direct',
     legacyLink: 'Ancien assistant',
-    modelNote: 'IA : Google Gemini 2.5 Flash',
+    modelNote: 'IA : Google Gemini',
     modelPrefix: 'IA :',
     modelNone: 'Mode simplifié — sans IA externe',
-    sectionsBadge: '7 sections · sources datées',
+    sectionsBadge: 'Orientation Haïti · sources datées',
     errorOffline: 'Tu sembles hors-ligne. Vérifie ta connexion puis réessaie.',
     errorRate: 'Trop de messages envoyés. Attends quelques minutes avant de réessayer.',
     errorTimeout: 'Le délai est dépassé. Réessaie avec une question plus courte.',
@@ -1054,7 +1054,7 @@ const frBase = {
     howTitle: 'Comment ça marche',
     howItems: [
       'L’agent lit uniquement le niveau, le département, les intérêts et les objectifs de ton parcours.',
-      'Il répond en 7 sections : profil, forces, parcours, métiers, plan d’action, questions, sources.',
+      'Il structure chaque réponse : branches d’études, spécialisations, secteur privé vs public/État et étapes concrètes.',
       'Les informations viennent d’un répertoire daté : confirme toujours auprès des établissements.',
       'Aucune conversation n’est enregistrée sur le serveur ; l’historique reste dans ton navigateur.',
     ],
@@ -1077,9 +1077,9 @@ const frBase = {
     simplifiedFallback: 'Mode simplifié : recherche dans les ressources sans modèle IA externe.',
     offlineError: 'Connexion impossible ou perdue. Vérifie ta connexion puis réessaie.',
     retry: 'Réessayer',
-    welcomeTitle: 'Bonjour, je suis l’assistant Edupath AI.',
+    welcomeTitle: 'Bonjour ! Je suis ton conseiller d’orientation Edupath AI (Haïti).',
     welcome:
-      'Je peux t’aider à comprendre les séries, comparer des universités ou repérer des bourses. Je te donnerai toujours des sources — et je te dirai quand je ne sais pas.',
+      'Du Nouveau Secondaire (NS3, NS4) au post-secondaire (universités, écoles supérieures et formations techniques), je peux t’aider à explorer les domaines d’études, les spécialisations, les débouchés dans le secteur privé ou public et les étapes concrètes. Dis-moi ton niveau (NS3, NS4, Bac ou études supérieures) et le domaine qui t’intéresse.',
     suggestionsLabel: 'Suggestions rapides',
     suggestions: [
       'Explorer des filières',

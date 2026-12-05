@@ -410,7 +410,7 @@ export default function Assistant() {
               to="/chat"
               className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-[14px] text-center font-title text-sm font-semibold text-primary-deep shadow-soft transition-transform hover:-translate-y-0.5 hover:bg-accent-soft min-[420px]:w-auto sm:px-4"
             >
-              <Sparkles size={15} aria-hidden="true" /> Studio IA 7 sections <ArrowRight size={14} aria-hidden="true" />
+              <Sparkles size={15} aria-hidden="true" /> Ouvrir le studio TS-Agent 01 <ArrowRight size={14} aria-hidden="true" />
             </Link>
             <button
               type="button"

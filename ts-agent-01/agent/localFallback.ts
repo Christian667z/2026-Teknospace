@@ -11,6 +11,7 @@ import { type EdumapsCandidate, type QueryEdumapsInput, queryEdumaps } from '../
 import { runSearchBrainTool } from '../tools/searchBrain.ts'
 import { isSiteOverviewQuery, runSearchSiteTool, type SearchSiteResult } from '../tools/searchSite.ts'
 import { runUiActionTool } from '../tools/uiAction.ts'
+import { isMathOrLogicQuery, solveMathLogic } from '../../src/lib/mathLogicSolver.js'
 import {
   type AgentResponsePayload,
   type AgentSource,
@@ -154,7 +155,7 @@ function detectOpenIntent(norm: string): boolean {
   return (
     /\b(ouvre|ouvrir|ouve|louvri|affiche|afficher|afiche|montre|montrer|va\s+sur|va\s+a|aller\s+sur|aller\s+a|ale\s+sou|ale\s+nan|amene|emmene|dirige|redirige|accede|acceder|visite|visiter|lance|lancer|passe\s+sur|passe\s+a|mets|mettre|reviens|retourne|page\s+web|site\s+web|dans\s+le\s+site)\b/.test(
       withoutNegatedMove,
-    ) || /(?:^|\s)\/[a-z0-9/_-]*(?=\s|$|[.,!?])/i.test(withoutNegatedMove)
+    ) || /(?:^|\s)\/(?=[a-z])[a-z0-9/_-]*(?=\s|$|[.,!?])/i.test(withoutNegatedMove)
   )
 }
 
@@ -574,7 +575,7 @@ export function runLocalFallbackAgent(input: LocalFallbackInput): AgentResponseP
   const baseSettings = input.settings || DEFAULT_SETTINGS
   const question = String(input.message || '').trim()
   const normRaw = normalize(question)
-  const looksKreyol = /\b(bonjou|bonswa|koman|mwen|bous\s+detid|fomasyon|lekol|ki\s+jan|kijan|jwenn|kote|ayiti|mesi\s+anpil|pou\s+m)\b/.test(
+  const looksKreyol = /\b(bonjou|bonswa|koman|mwen|bous\s+detid|fomasyon|lekol|ki\s+jan|kijan|jwenn|kote|ayiti|mesi\s+anpil|pou\s+m|konbyen|kalkile|divize\s+pa|rasin\s+kare|okare)\b/.test(
     normRaw,
   )
   const settings: AgentSettings =
@@ -663,8 +664,9 @@ export function runLocalFallbackAgent(input: LocalFallbackInput): AgentResponseP
     detectComplexQuestion(normRaw) ||
     detectOpenIntent(normRaw) ||
     detectSiteOrFiliereIntent(normRaw) ||
-    isSiteOverviewQuery(normRaw)
-  const stressedWithoutConcreteTopic = signals.isStressedOrLost && rawDomainTokens.length === 0 && !detectStudyIntent(normRaw)
+    isSiteOverviewQuery(normRaw) ||
+    isMathOrLogicQuery(question)
+  const stressedWithoutConcreteTopic = signals.isStressedOrLost && rawDomainTokens.length === 0 && !detectStudyIntent(normRaw) && !isMathOrLogicQuery(question)
 
   if (
     !signals.asksFollowUp &&
@@ -685,11 +687,38 @@ export function runLocalFallbackAgent(input: LocalFallbackInput): AgentResponseP
   }
 
   const norm = normalize(effectiveQuestion)
+  const wantsOpen = detectOpenIntent(norm)
+  if (!wantsOpen) {
+    const wantsDirectAnswer = /\b(donne|montre|affiche).*(reponse|solution)\b/i.test(normRaw)
+    const mathLogicSolved = solveMathLogic(effectiveQuestion, {
+      language: settings.ton.langue,
+      tutorMode: settings.ton.mode === 'tuteur' && !wantsDirectAnswer,
+      nbHints: settings.ton.nbIndicesAvantSolution,
+    })
+    if (mathLogicSolved) {
+      return {
+        texte: mathLogicSolved.formatted,
+        actions: [],
+        sources: [
+          {
+            titre: 'Moteur de calcul et logique TeknoSpace',
+            chemin: '/assistant',
+          },
+        ],
+        meta: {
+          outilsAppeles: ['solve_math_logic'],
+          reglagesActifs: settings,
+          refus: false,
+          modeLocal: true,
+        },
+      }
+    }
+  }
+
   const isStudy = detectStudyIntent(norm)
   const isEducationSystem = detectEducationSystemIntent(norm)
   const isComplex = detectComplexQuestion(norm)
   const isOrientation = detectOrientationIntent(norm)
-  const wantsOpen = detectOpenIntent(norm)
   const wantsWebPage = detectWebPageIntent(norm)
   const wantsSiteOrFiliere = detectSiteOrFiliereIntent(norm) || isSiteOverviewQuery(norm)
 

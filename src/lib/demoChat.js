@@ -15,6 +15,7 @@ import {
   getDemoSeriesList,
   getDemoUser,
 } from './demoApi'
+import { solveMathLogic } from './mathLogicSolver'
 
 const LIST_ALL_PATTERN =
   /\b(toutes? les? (ressources|universit[eé]s|formations|bourses|[eé]coles)|catalogue complet|liste compl[eè]te|tous les [eé]tablissements)\b/i
@@ -158,6 +159,26 @@ export function buildSimplifiedAnswer(question, user) {
       ].join('\n\n'),
       sources: curated.map((resource) => sourceOf(resource)),
       cited: curated.map((resource) => resource.id),
+      simplified: true,
+    }
+  }
+
+  const mathSolved = solveMathLogic(question, {
+    language: user?.langue === 'ht' ? 'kr' : 'fr',
+  })
+  if (mathSolved) {
+    return {
+      content: mathSolved.formatted,
+      sources: [
+        {
+          resourceId: null,
+          title: 'Moteur de calcul et logique TeknoSpace',
+          url: '/assistant',
+          verifiedAt: '2026-11-08',
+          kind: 'Calcul & raisonnement logique',
+        },
+      ],
+      cited: [],
       simplified: true,
     }
   }
