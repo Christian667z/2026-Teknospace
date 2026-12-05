@@ -1,0 +1,54 @@
+{
+  "name": "teknospace",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "TeknoSpace — orientation scolaire et accompagnement des élèves du secondaire en Haïti",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test ts-agent-01/tests/*.test.ts",
+    "seed": "node scripts/seed.mjs",
+    "knowledge:check": "node scripts/knowledge-check.mjs",
+    "knowledge:add": "node scripts/knowledge-add.mjs"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@google/genai": "^3.7.0",
+    "@headlessui/react": "^2.2.10",
+    "@neondatabase/serverless": "^0.9.4",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "bcryptjs": "^2.4.3",
+    "eslint": "^10.16.0",
+    "express": "^5.3.0",
+    "firebase": "^13.4.0",
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^6.21.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1",
+    "recharts": "^2.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5"
+  }
+}

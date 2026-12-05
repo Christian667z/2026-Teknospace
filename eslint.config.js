@@ -1,0 +1,108 @@
+import js from '@eslint/js'
+import reactHooks from 'eslint-plugin-react-hooks'
+import firebaseRulesPlugin from '@firebase/eslint-plugin-security-rules'
+
+const BROWSER_GLOBALS = {
+  AbortController: 'readonly',
+  Blob: 'readonly',
+  CustomEvent: 'readonly',
+  DOMParser: 'readonly',
+  Event: 'readonly',
+  File: 'readonly',
+  FileReader: 'readonly',
+  FormData: 'readonly',
+  Headers: 'readonly',
+  IntersectionObserver: 'readonly',
+  MessageChannel: 'readonly',
+  Navigator: 'readonly',
+  Request: 'readonly',
+  Response: 'readonly',
+  ResizeObserver: 'readonly',
+  TextDecoder: 'readonly',
+  TextEncoder: 'readonly',
+  URL: 'readonly',
+  URLSearchParams: 'readonly',
+  btoa: 'readonly',
+  atob: 'readonly',
+  clearInterval: 'readonly',
+  clearTimeout: 'readonly',
+  console: 'readonly',
+  crypto: 'readonly',
+  document: 'readonly',
+  fetch: 'readonly',
+  history: 'readonly',
+  indexedDB: 'readonly',
+  localStorage: 'readonly',
+  location: 'readonly',
+  matchMedia: 'readonly',
+  navigator: 'readonly',
+  performance: 'readonly',
+  requestAnimationFrame: 'readonly',
+  cancelAnimationFrame: 'readonly',
+  sessionStorage: 'readonly',
+  setInterval: 'readonly',
+  setTimeout: 'readonly',
+  speechSynthesis: 'readonly',
+  SpeechSynthesisUtterance: 'readonly',
+  window: 'readonly',
+}
+
+const NODE_GLOBALS = {
+  AbortController: 'readonly',
+  Buffer: 'readonly',
+  FormData: 'readonly',
+  Headers: 'readonly',
+  Request: 'readonly',
+  Response: 'readonly',
+  TextDecoder: 'readonly',
+  TextEncoder: 'readonly',
+  URL: 'readonly',
+  URLSearchParams: 'readonly',
+  clearInterval: 'readonly',
+  clearTimeout: 'readonly',
+  console: 'readonly',
+  crypto: 'readonly',
+  fetch: 'readonly',
+  process: 'readonly',
+  setInterval: 'readonly',
+  setTimeout: 'readonly',
+}
+
+export default [
+  {
+    ignores: ['dist/**/*', 'node_modules/**/*', 'public/sw.js', 'public/assets/**/*'],
+  },
+  firebaseRulesPlugin.configs['flat/recommended'],
+  {
+    files: ['src/**/*.{js,jsx}'],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: BROWSER_GLOBALS,
+    },
+    plugins: {
+      'react-hooks': reactHooks,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      'no-unused-vars': ['warn', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+    },
+  },
+  {
+    files: ['api/**/*.js', 'server/**/*.js', 'scripts/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
+      globals: NODE_GLOBALS,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+    },
+  },
+]

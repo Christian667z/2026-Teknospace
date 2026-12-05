@@ -1,0 +1,6 @@
+{
+  "name": "Edupath AI",
+  "description": "Edupath AI (réalisé par TeknoSpace) aide les élèves du secondaire en Haïti à choisir leur série, explorer les universités, les bourses et les métiers.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

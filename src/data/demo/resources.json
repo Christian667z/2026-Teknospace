@@ -1,0 +1,817 @@
+{
+  "meta": {
+    "verifiedAt": "2026-11-08",
+    "disclaimer": "Ressources à confirmer directement auprès des organismes avant toute inscription ou paiement."
+  },
+  "categories": [
+    {
+      "id": "universites",
+      "label": "Universités et études supérieures"
+    },
+    {
+      "id": "technique",
+      "label": "Formation technique et professionnelle"
+    },
+    {
+      "id": "langues",
+      "label": "Langues"
+    },
+    {
+      "id": "en-ligne",
+      "label": "Cours et ressources en ligne"
+    },
+    {
+      "id": "bourses",
+      "label": "Bourses et financement"
+    },
+    {
+      "id": "emploi",
+      "label": "Marché du travail"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-001",
+      "title": "MENFP — portail officiel",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://menfp.gouv.ht/",
+      "summary": "Informations institutionnelles et ressources sur l’éducation et la formation professionnelle.",
+      "details": "informations institutionnelles et ressources sur l’éducation et la formation professionnelle.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-002",
+      "title": "MSPP — universités et écoles reconnues",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://mspp.gouv.ht/universites-ecoles-reconnues",
+      "summary": "Répertoire du ministère de la Santé publique et de la Population, consultable par département et programme, utile pour explorer les formations en santé, notamment en sciences infirmières.",
+      "details": "répertoire du ministère de la Santé publique et de la Population, consultable par département et programme, utile pour explorer les formations en santé, notamment en sciences infirmières. Certaines fiches indiquent « Aucun programme disponible » ; ne pas en déduire qu’une formation est ouverte ou reconnue pour une filière donnée. Confirmer auprès du MSPP, du MENFP et de l’établissement le statut actuel du campus et du programme, les conditions d’admission et les frais avant inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-003",
+      "title": "UEH — programmes de premier cycle",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://ueh.edu.ht/ueh/programmes?cycle=C1",
+      "summary": "Catalogue de programmes et de diplômes présentés par l’université.",
+      "details": "catalogue de programmes et de diplômes présentés par l’université. Le guide d’admission 2026-2027 mentionne le certificat de fin d’études secondaires ou, sous réserve, la fiche d’examen NS4 de 2025-2026, ainsi qu’un concours et des frais. Ces conditions sont liées à une année précise : vérifier le programme, les frais et les dates de la prochaine candidature.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-004",
+      "title": "UEH — Campus Henry Christophe de Limonade (CHCL)",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://admission.ueh.edu.ht/entites/details/23",
+      "summary": "Campus de l’Université d’État d’Haïti situé à Limonade, dans le Nord.",
+      "details": "campus de l’Université d’État d’Haïti situé à Limonade, dans le Nord. Le catalogue de l’UEH présente notamment des programmes du campus en arts et sciences de l’éducation. L’article Wikipédia fournit un aperçu historique ; privilégier les sources de l’UEH pour les informations d’admission. La fiche consultée affiche des dates de concours et d’inscription de 2026 : vérifier les prochaines dates, les filières ouvertes, les frais et les modalités directement auprès du campus. Les cours à distance ne sont pas confirmés.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Nord"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-005",
+      "title": "Université Quisqueya — admission et inscription",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://uniq.edu.ht/admission-et-inscription",
+      "summary": "Informations sur les demandes de premier cycle et les certificats de cycle court, initialement déposées en ligne.",
+      "details": "informations sur les demandes de premier cycle et les certificats de cycle court, initialement déposées en ligne. Vérifier directement les programmes, dossiers, tests et frais de la session concernée.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-006",
+      "title": "Université Notre-Dame d’Haïti — UNDH",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://undh.edu.ht/",
+      "summary": "Université présente dans plusieurs villes, avec notamment des facultés de médecine, de sciences infirmières, de sciences de l’éducation et de sciences économiques, sociales et politiques.",
+      "details": "université présente dans plusieurs villes, avec notamment des facultés de médecine, de sciences infirmières, de sciences de l’éducation et de sciences économiques, sociales et politiques. Consulter les campus, les offres d’études et, pour les sciences infirmières, la page d’inscription. L’université indique aussi des espaces de cours en ligne : vérifier les conditions d’accès et ne pas supposer que les programmes sont entièrement à distance. Confirmer auprès de la faculté et du campus concernés les admissions, les dates, les frais, les modalités et la reconnaissance de la formation.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-007",
+      "title": "ESIH — École supérieure d’infotronique d’Haïti",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://www.esih.edu/",
+      "summary": "Établissement proposant notamment des cursus en sciences informatiques, gestion et multimédia.",
+      "details": "établissement proposant notamment des cursus en sciences informatiques, gestion et multimédia. Consulter les programmes et les conditions d’admission ; vérifier directement les frais, les dates et les modalités de chaque cursus, sans supposer qu’il est entièrement en ligne.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-008",
+      "title": "UNASMOH — admission et inscription",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://unasmoh.edu.ht/inscription.html",
+      "summary": "L’Université américaine des sciences modernes d’Haïti présente des programmes de diplôme et de licence ainsi qu’une liste de pièces demandées, dont une copie du Bac II et du relevé de notes.",
+      "details": "l’Université américaine des sciences modernes d’Haïti présente des programmes de diplôme et de licence ainsi qu’une liste de pièces demandées, dont une copie du Bac II et du relevé de notes. La page affiche des frais d’inscription de 2 500 HTG, en plus de frais d’entrée et de session ; ces montants et conditions ne sont pas datés. Consulter les campus et facultés, puis confirmer auprès de l’université les frais actuels, le coût total, les dates, les modalités et la reconnaissance du programme choisi. La disponibilité des cours en ligne n’est pas confirmée.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-009",
+      "title": "Université GOC — Groupe Olivier et collaborateurs",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://ugoc.ht/",
+      "summary": "Établissement présentant notamment des formations en administration, comptabilité, agronomie et ingénierie informatique.",
+      "details": "établissement présentant notamment des formations en administration, comptabilité, agronomie et ingénierie informatique. Consulter ses facultés et ses diplômes et cours. Le site mentionne un enseignement à distance et son règlement indique que le français est la langue d’enseignement : confirmer les modalités et la disponibilité du programme choisi, les frais, les dates et les conditions d’admission. L’université affirme être reconnue par le ministère de l’Éducation ; vérifier son statut et la reconnaissance du programme directement auprès du MENFP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-010",
+      "title": "Université INUKA",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://www.inuka.edu.ht/",
+      "summary": "Établissement à Tabarre présentant notamment des domaines en informatique, gestion, génie civil et sciences de l’éducation.",
+      "details": "établissement à Tabarre présentant notamment des domaines en informatique, gestion, génie civil et sciences de l’éducation. Consulter les facultés et la page d’admission. Le site annonce des cours en ligne, notamment en Python et en intelligence artificielle, et une plateforme de formation ; confirmer la disponibilité effective, la langue, les frais et les modalités de chaque cours, sans supposer qu’un cursus complet est à distance. Vérifier les conditions d’admission et la reconnaissance du programme auprès de l’université et du MENFP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-011",
+      "title": "CREFIMA Université",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://crefimauniversite.net/",
+      "summary": "Établissement présentant des programmes de licence, master, MBA et cycle court, ainsi que des modalités en présentiel, à distance ou hybrides.",
+      "details": "établissement présentant des programmes de licence, master, MBA et cycle court, ainsi que des modalités en présentiel, à distance ou hybrides. Sa liste de cours en ligne mentionne notamment le leadership, la gestion du temps et l’analyse financière. Le site précise que le coût total s’affiche après la sélection des cours et la pré-inscription ; confirmer les tarifs, la langue, les prérequis, les dates et les modalités avant tout engagement. Vérifier la reconnaissance du programme choisi auprès du MENFP et de l’établissement.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-012",
+      "title": "UNEPH — Université épiscopale d’Haïti",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://uneph.com/",
+      "summary": "Établissement présentant notamment des programmes en médecine, sciences infirmières, agronomie, informatique et sciences administratives.",
+      "details": "établissement présentant notamment des programmes en médecine, sciences infirmières, agronomie, informatique et sciences administratives. Consulter la page d’admission. Le site mentionne des formations en ligne et hybrides sans préciser clairement lesquelles : confirmer auprès de l’université la disponibilité et les modalités du programme choisi, la langue, les frais et les dates. Vérifier la reconnaissance de l’établissement et de la filière auprès du MENFP et, pour les formations de santé, du MSPP avant inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-013",
+      "title": "Institut universitaire des sciences d’Haïti — IUS",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://www.ius.education/",
+      "summary": "Établissement présentant des parcours en droit, économie-gestion, sciences de l’éducation, mathématiques et informatique.",
+      "details": "établissement présentant des parcours en droit, économie-gestion, sciences de l’éducation, mathématiques et informatique. Consulter les composantes et les informations d’admission. Le site annonce des formations en ligne, mais il faut confirmer celles qui sont effectivement offertes à distance, leur langue, leurs frais et leurs conditions d’admission. L’IUS affirme être agréé et ses diplômes reconnus : vérifier le statut actuel de l’établissement et du programme choisi auprès du MENFP et, pour les formations de santé, du MSPP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-014",
+      "title": "Université de la Fondation Dr Aristide — UNIFA",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://unifa-edu.info/contenu/",
+      "summary": "Établissement présentant notamment des facultés de médecine, d’odontologie, de génie et d’agronomie.",
+      "details": "établissement présentant notamment des facultés de médecine, d’odontologie, de génie et d’agronomie. Sa page d’admission indique une admission en première année sur concours ; vérifier les conditions et dates de la session concernée. L’université propose une démarche d’inscription en ligne, mais cela ne signifie pas que les cours se déroulent à distance. Confirmer les frais, les modalités d’enseignement et la reconnaissance du programme auprès de l’UNIFA, du MENFP et, pour les formations en santé, du MSPP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-015",
+      "title": "Université Anténor Firmin — UNAF",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://unafhaiti.edu.ht/",
+      "summary": "Université au Cap-Haïtien présentant notamment des facultés en agronomie, génie civil, informatique, sciences infirmières et médecine.",
+      "details": "université au Cap-Haïtien présentant notamment des facultés en agronomie, génie civil, informatique, sciences infirmières et médecine. Consulter ses programmes d’études. Le site affiche une brochure pour l’année 2026-2027, ainsi que des annonces plus anciennes : confirmer auprès de l’université les dates de concours et d’inscription, les frais, la langue et les modalités de la prochaine session. La disponibilité des cours en ligne n’est pas confirmée. Vérifier la reconnaissance du programme auprès du MENFP et, pour les formations en santé, du MSPP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Nord"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-016",
+      "title": "Université de Technologie d’Haïti — UNITECH",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://www.unitech.edu.ht/",
+      "summary": "Établissement à Pétion-Ville présentant notamment des formations en sciences administratives et économiques, génie et architecture, santé et sciences juridiques.",
+      "details": "établissement à Pétion-Ville présentant notamment des formations en sciences administratives et économiques, génie et architecture, santé et sciences juridiques. Consulter les facultés et la page d’admission. Confirmer auprès de l’université les programmes ouverts, les dates, les frais, la langue et les modalités d’enseignement ; la disponibilité de cours à distance n’est pas confirmée. Vérifier la reconnaissance de la filière auprès du MENFP et, pour les formations en santé, du MSPP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-017",
+      "title": "CEDI — Centre d’études diplomatiques et internationales",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://www.cedihaiti.edu.ht/",
+      "summary": "Établissement à Port-au-Prince présentant des diplômes et licences notamment en diplomatie et relations internationales, sciences politiques et gouvernance publique, et marketing et relations publiques.",
+      "details": "établissement à Port-au-Prince présentant des diplômes et licences notamment en diplomatie et relations internationales, sciences politiques et gouvernance publique, et marketing et relations publiques. Consulter les programmes et les annonces d’inscription. Confirmer les programmes ouverts, les dates, les frais, la langue et les modalités d’enseignement ; la disponibilité des cours en ligne n’est pas confirmée. Vérifier la reconnaissance du programme choisi auprès du MENFP et de l’établissement.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-018",
+      "title": "INUFOCAD — admission",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://inufocad.edu.ht/admission",
+      "summary": "Documents demandés selon le cycle et la formation continue.",
+      "details": "documents demandés selon le cycle et la formation continue. La page mentionne notamment un diplôme secondaire et un certificat de santé pour le premier cycle ; les frais et dates affichés doivent être confirmés pour la session visée.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-019",
+      "title": "UEH — École nationale d’infirmières de Port-au-Prince",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://admission.ueh.edu.ht/entites/details/25",
+      "summary": "Fiche institutionnelle utile pour explorer les études infirmières.",
+      "details": "fiche institutionnelle utile pour explorer les études infirmières. Les inscriptions et dates affichées peuvent être périmées ; contacter l’école avant toute décision.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-020",
+      "title": "UEH — École d’infirmières Notre-Dame de la Sagesse du Cap-Haïtien",
+      "category": "universites",
+      "subcategory": "Éducation et études supérieures",
+      "tags": [],
+      "url": "https://admission.ueh.edu.ht/entites/details/27",
+      "summary": "Fiche institutionnelle dans le Nord.",
+      "details": "fiche institutionnelle dans le Nord. Vérifier les conditions et dates actuelles ; les dates affichées peuvent être incohérentes ou anciennes.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Nord"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-021",
+      "title": "Classement des universités d’Haïti en 2025 : entre insécurité, technologie et innovation — HAL",
+      "category": "universites",
+      "subcategory": "Étude sur les universités haïtiennes",
+      "tags": [],
+      "url": "https://hal.science/hal-05226881",
+      "summary": "Article de recherche en français évaluant des établissements à partir de critères liés à l’enseignement, à la recherche et à la contribution sociale.",
+      "details": "article de recherche en français évaluant des établissements à partir de critères liés à l’enseignement, à la recherche et à la contribution sociale. Ce classement est daté et reflète la méthodologie de ses auteurs : le consulter comme un point de départ, non comme une garantie de qualité ou de reconnaissance actuelle. Vérifier directement auprès du MENFP et de l’établissement le statut, les programmes et les conditions d’admission.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-022",
+      "title": "Classement des meilleures universités d’Haïti en 2024 — HAL",
+      "category": "universites",
+      "subcategory": "Étude sur les universités haïtiennes",
+      "tags": [],
+      "url": "https://hal.science/hal-04676949/document",
+      "summary": "Rapport du Centre de recherche intégrée et scientifique d’Haïti (CRISH), fondé sur des critères d’enseignement, de recherche et de contribution sociale.",
+      "details": "rapport du Centre de recherche intégrée et scientifique d’Haïti (CRISH), fondé sur des critères d’enseignement, de recherche et de contribution sociale. D’après son résumé, il s’appuie sur une circulaire du MENFP de 2023 : ce classement historique ne confirme pas la reconnaissance actuelle d’un établissement ou d’un programme. Vérifier auprès du MENFP et de l’établissement avant toute inscription. La notice et le résumé ont été consultés ; le document intégral n’a pas pu être ouvert lors de cette vérification.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-023",
+      "title": "INFP — mission",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://infp.gouv.ht/infp",
+      "summary": "L’institut se présente comme organisme technique chargé de réguler, superviser et développer la formation professionnelle.",
+      "details": "l’institut se présente comme organisme technique chargé de réguler, superviser et développer la formation professionnelle.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-024",
+      "title": "INFP — centres de formation",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://infp.gouv.ht/centres",
+      "summary": "Répertoire filtrable par département, statut et secteur.",
+      "details": "répertoire filtrable par département, statut et secteur. À la consultation, les secteurs proposés comprenaient notamment l’aide-soignante, la santé animale, les techniques agricoles et l’informatique. Une présence dans la liste ne prouve pas qu’une session est ouverte ni que les frais, diplômes ou reconnaissances sont actuels : vérifier directement auprès du centre et de l’INFP.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-025",
+      "title": "Alliance — Centre universitaire et technique",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://www.allianceinstitut.online/",
+      "summary": "Établissement présentant des formations en informatique, gestion, communication, métiers du bâtiment et autres domaines, dans plusieurs campus en Haïti.",
+      "details": "établissement présentant des formations en informatique, gestion, communication, métiers du bâtiment et autres domaines, dans plusieurs campus en Haïti. Le site affiche des frais d’inscription de 3 000 HTG et propose une pré-inscription en ligne ; ces frais ne représentent pas nécessairement le coût total. L’établissement indique être accrédité par l’INFP : vérifier la reconnaissance du programme choisi auprès de l’INFP, ainsi que les frais, les dates, la langue et les modalités. La pré-inscription en ligne ne signifie pas que les cours sont à distance.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-026",
+      "title": "Canado Technique — Centre de formation professionnelle d’Haïti",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://canadotechnique.tech/webcfph/web/index.php",
+      "summary": "Centre à Port-au-Prince dont le site présente des programmes en réseaux informatiques, télécommunications, électromécanique et mécanique d’entretien industrielle.",
+      "details": "centre à Port-au-Prince dont le site présente des programmes en réseaux informatiques, télécommunications, électromécanique et mécanique d’entretien industrielle. Consulter la page d’admission et les fiches des programmes. Certaines informations du site peuvent être anciennes : confirmer auprès du centre les inscriptions, les frais, les prérequis, les horaires et la reconnaissance des diplômes. La disponibilité des cours en ligne n’est pas confirmée.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-027",
+      "title": "Centre de formation professionnelle — CFP Haïti",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://www.cfphaiti.com/",
+      "summary": "Centre situé à Pétion-Ville présentant un programme destiné à favoriser l’insertion professionnelle des femmes, avec des modules notamment en cuisine, pâtisserie, service de table, coiffure et manucure-pédicure.",
+      "details": "centre situé à Pétion-Ville présentant un programme destiné à favoriser l’insertion professionnelle des femmes, avec des modules notamment en cuisine, pâtisserie, service de table, coiffure et manucure-pédicure. Confirmer auprès du centre les conditions d’admission, le public admissible, les dates, les frais, la langue et les modalités ; la disponibilité des cours en ligne n’est pas confirmée. Vérifier auprès de l’INFP et du centre la reconnaissance du programme choisi.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-028",
+      "title": "CAMEDYC — formations",
+      "category": "technique",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://camedyc.com/?page=training&lang=ht",
+      "summary": "Centre hospitalier à Delmas qui présente une rubrique de formation.",
+      "details": "centre hospitalier à Delmas qui présente une rubrique de formation. À la consultation, la formation aux premiers secours psychologiques était indiquée comme fermée aux inscriptions. Vérifier auprès du centre les prochaines sessions, le public visé, la langue d’enseignement, les frais et les modalités ; la disponibilité en ligne n’est pas confirmée.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "departements": [
+        "Ouest"
+      ],
+      "enLigne": false
+    },
+    {
+      "id": "res-029",
+      "title": "Caribbean English School",
+      "category": "langues",
+      "subcategory": "Apprentissage des langues",
+      "tags": [],
+      "url": "https://www.caribbeanenglishschool.com/",
+      "summary": "École d’anglais en Haïti présentant des programmes d’anglais général, d’anglais des affaires et de préparation au TOEFL.",
+      "details": "école d’anglais en Haïti présentant des programmes d’anglais général, d’anglais des affaires et de préparation au TOEFL. Le site est en anglais ; vérifier auprès de l’école le niveau requis, la langue d’accompagnement, les frais, les dates et la disponibilité des cours en ligne avant inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-030",
+      "title": "Union School Haiti — programmes de langues",
+      "category": "langues",
+      "subcategory": "Apprentissage des langues",
+      "tags": [],
+      "url": "https://unionschool.edu.ht/?page_id=1191",
+      "summary": "Page présentant des cours d’anglais et, pour les adultes, de français, créole, espagnol et portugais brésilien.",
+      "details": "page présentant des cours d’anglais et, pour les adultes, de français, créole, espagnol et portugais brésilien. Elle affiche des tarifs en dollars américains, mais une brochure associée date de 2019-2020 : confirmer les cours ouverts, les tarifs actuels, les langues d’accompagnement et les modalités auprès de l’école. La disponibilité à distance n’est pas confirmée. Attention : la page consultée contient aussi de nombreux liens sans rapport avec l’école ; éviter ces liens et vérifier les coordonnées par un canal indépendant avant de transmettre des données personnelles ou de payer.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-031",
+      "title": "Comprendre le Web — OpenClassrooms",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://openclassrooms.com/fr/courses/1946386-comprendre-le-web",
+      "summary": "Initiation aux technologies et métiers du Web ; débutant, environ 6 h.",
+      "details": "initiation aux technologies et métiers du Web ; débutant, environ 6 h. Cours en libre accès ; un compte peut être nécessaire.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-032",
+      "title": "Apprenez les bases du langage Python — OpenClassrooms",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://openclassrooms.com/fr/courses/7168871-apprenez-les-bases-du-langage-python",
+      "summary": "Programmation et automatisation pour débutants ; environ 6 h, en libre accès.",
+      "details": "programmation et automatisation pour débutants ; environ 6 h, en libre accès. Prévoir un ordinateur pour pratiquer.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-033",
+      "title": "Initiez-vous à la gestion de projet — OpenClassrooms",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://openclassrooms.com/fr/courses/8744811-initiez-vous-a-la-gestion-de-projet",
+      "summary": "Organiser, planifier et piloter un projet ; débutant, environ 4 h, en libre accès, sans prérequis indiqué.",
+      "details": "organiser, planifier et piloter un projet ; débutant, environ 4 h, en libre accès, sans prérequis indiqué.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-034",
+      "title": "Tutos marketing digital : reprenez les bases — Bpifrance Université / France Num",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://www.francenum.gouv.fr/formations/tutos-marketing-digital-reprenez-les-bases",
+      "summary": "Tutoriels à distance pour découvrir les bases du marketing numérique ; gratuit, environ 1 h 20, niveau débutant.",
+      "details": "tutoriels à distance pour découvrir les bases du marketing numérique ; gratuit, environ 1 h 20, niveau débutant. Destiné notamment aux entrepreneurs.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-035",
+      "title": "Entrepreneuriat — NovaSavo",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://novasavo.com/course/entrepreneuriat",
+      "summary": "Initiation à la création et à la gestion d’une entreprise ; environ 12 h, à son rythme.",
+      "details": "initiation à la création et à la gestion d’une entreprise ; environ 12 h, à son rythme. Cours gratuit avec compte ; certificat facultatif payant, affiché à partir de 55 \\$ lors de la consultation. Vérifier le prix et les moyens de paiement avant inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-036",
+      "title": "Science et entrepreneuriat : les fondamentaux — FUN MOOC",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://www.fun-mooc.fr/fr/cours/science-et-entrepreneuriat-les-fondamentaux",
+      "summary": "Entreprendre à partir de résultats de recherche ; en français et autres langues, environ 30 h sur 6 semaines, en accès libre et à son rythme.",
+      "details": "entreprendre à partir de résultats de recherche ; en français et autres langues, environ 30 h sur 6 semaines, en accès libre et à son rythme. Public intéressé par la recherche et l’innovation ; vérifier les prérequis et l’ouverture.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-037",
+      "title": "Les métiers des sciences des données — SIPDEC",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://sipdec-etudes.com/smart/les-metiers-des-sciences-des-donnees/",
+      "summary": "Découverte des métiers de la donnée ; cours annoncé gratuit, niveau débutant, environ 1 h 20.",
+      "details": "découverte des métiers de la donnée ; cours annoncé gratuit, niveau débutant, environ 1 h 20. Vérifier la langue des vidéos et les conditions d’inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-038",
+      "title": "Montage d’un système de suivi de projet — SIPDEC",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://sipdec-etudes.com/smart/montage-dun-systeme-de-suivi-de-projet/",
+      "summary": "Introduction au suivi de projet ; cours annoncé gratuit et de niveau débutant.",
+      "details": "introduction au suivi de projet ; cours annoncé gratuit et de niveau débutant. Vérifier la langue des vidéos et les conditions d’inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-039",
+      "title": "Initiation à la science de données — Booster Mind Academy",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://boostermindacademy.com/courses/sinitier-a-la-sciences-de-donnees/",
+      "summary": "Cours annoncé gratuit pour débutants, environ 3 h.",
+      "details": "cours annoncé gratuit pour débutants, environ 3 h. Booster Mind Academy est une plateforme haïtienne de formation à distance ; vérifier la langue des vidéos et les conditions d’inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-040",
+      "title": "Conception et gestion d’enquêtes — Booster Mind Academy",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://boostermindacademy.com/courses/conception-et-gestion-denquetes-de-la-theorie-a-la-pratique/",
+      "summary": "Introduction aux techniques d’enquête et à la conception de questionnaires ; cours annoncé gratuit, niveau débutant, durée indiquée de 4 semaines.",
+      "details": "introduction aux techniques d’enquête et à la conception de questionnaires ; cours annoncé gratuit, niveau débutant, durée indiquée de 4 semaines. Vérifier la langue des vidéos et les conditions d’inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-041",
+      "title": "Algorithmique 1 — ESIH",
+      "category": "en-ligne",
+      "subcategory": "Cours gratuits ou en libre accès",
+      "tags": [
+        "Gratuit"
+      ],
+      "url": "https://cyberclasse.esih.edu/courses/ece-prog-11-Algorithmique-1",
+      "summary": "Initiation à l’algorithmique, niveau débutant, 21 leçons ; cours affiché comme gratuit sur la plateforme de formation à distance de l’ESIH.",
+      "details": "initiation à l’algorithmique, niveau débutant, 21 leçons ; cours affiché comme gratuit sur la plateforme de formation à distance de l’ESIH. Vérifier l’accès, les conditions d’inscription et la disponibilité effective avant de le recommander.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-042",
+      "title": "TECH Global University — site pour Haïti",
+      "category": "en-ligne",
+      "subcategory": "Plateforme en ligne : tarifs à vérifier",
+      "tags": [
+        "Tarifs à vérifier"
+      ],
+      "url": "https://www.techtitute.com/fr-ht",
+      "summary": "Plateforme présentant des formations à distance dans plusieurs domaines, notamment l’informatique, l’éducation, la gestion et la santé.",
+      "details": "plateforme présentant des formations à distance dans plusieurs domaines, notamment l’informatique, l’éducation, la gestion et la santé. Exemples : informatique et orientation éducative et professionnelle, ce dernier étant présenté pour les psychologues. Le site est en français ; confirmer la langue réelle du programme choisi, ses prérequis, sa disponibilité, son coût total et les moyens de paiement avant inscription. Vérifier séparément la nature du titre délivré et sa reconnaissance en Haïti auprès du MENFP et, pour les professions réglementées, des autorités compétentes ; un diplôme ou certificat ne donne pas automatiquement le droit d’exercer.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-043",
+      "title": "Devenir un chroniqueur sportif professionnel — Booster Mind Academy",
+      "category": "en-ligne",
+      "subcategory": "Options payantes",
+      "tags": [
+        "Payant"
+      ],
+      "url": "https://boostermindacademy.com/courses/devenir-un-chroniqueur-sportif-professionnel/",
+      "summary": "Formation de niveau débutant en analyse et rédaction de contenu sportif.",
+      "details": "formation de niveau débutant en analyse et rédaction de contenu sportif. Tarif promotionnel affiché à la consultation : 2 250 HTG au lieu de 3 000 HTG ; vérifier le prix actuel, la langue des vidéos et les conditions d’inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-044",
+      "title": "Analyse de données avec Excel — SIPDEC",
+      "category": "en-ligne",
+      "subcategory": "Options payantes",
+      "tags": [
+        "Payant"
+      ],
+      "url": "https://sipdec-etudes.com/smart/analyse-de-donnees-avec-excel/",
+      "summary": "Initiation à l’analyse de données, niveau débutant, environ 6 h.",
+      "details": "initiation à l’analyse de données, niveau débutant, environ 6 h. Tarif affiché à la consultation : 6 000 HTG ; vérifier le prix, la langue des vidéos et les moyens de paiement.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-045",
+      "title": "Formation marketing digital — BienveNum",
+      "category": "en-ligne",
+      "subcategory": "Options payantes",
+      "tags": [
+        "Payant"
+      ],
+      "url": "https://bienvenum.org/produit/formation-marketing-digital",
+      "summary": "Bases du marketing pour entrepreneurs et petites entreprises, en français et en ligne ; environ 10 h en replay.",
+      "details": "bases du marketing pour entrepreneurs et petites entreprises, en français et en ligne ; environ 10 h en replay. Prix affiché : 500 € lors de la consultation ; vérifier le tarif, l’accompagnement et l’inscription depuis Haïti.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-046",
+      "title": "Akademi — bootcamps technologiques",
+      "category": "en-ligne",
+      "subcategory": "Autre option : anglais requis",
+      "tags": [
+        "Anglais requis"
+      ],
+      "url": "https://myakademi.co/ht/",
+      "summary": "Programmes en ligne à temps partiel en intelligence artificielle et science des données, génie logiciel et cybersécurité ; la page indique 6 mois et environ 20 h par semaine.",
+      "details": "programmes en ligne à temps partiel en intelligence artificielle et science des données, génie logiciel et cybersécurité ; la page indique 6 mois et environ 20 h par semaine. Elle affiche 2 500 USD et une cohorte d’octobre 2026, date déjà passée : vérifier le tarif, la prochaine cohorte et les modalités d’inscription. Le site existe en créole, mais l’anglais est requis : il encourage les personnes de plus de 18 ans parlant bien anglais à postuler ; la FAQ précise notamment la maîtrise de la lecture en anglais. Confirmer la langue réelle des cours avant de recommander la formation. La FAQ mentionne des bourses compétitives pour les personnes démontrant un besoin ; leur disponibilité actuelle est à vérifier. L’organisme indique faciliter l’accès à des partenaires recruteurs sans garantir d’emploi.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-047",
+      "title": "Kaw Academy — cours et certificats gratuits",
+      "category": "en-ligne",
+      "subcategory": "Ressources en créole haïtien",
+      "tags": [
+        "Créole"
+      ],
+      "url": "https://kawacademy.com/kou-ak-setifika-gratis/",
+      "summary": "Plateforme haïtienne de formation en ligne proposant notamment des cours en créole haïtien.",
+      "details": "plateforme haïtienne de formation en ligne proposant notamment des cours en créole haïtien. Le catalogue annonce des cours et certificats gratuits ; exemples : Excel pour débutants, introduction au marketing et entrepreneuriat. La plateforme propose aussi des programmes de diplôme professionnel : vérifier pour chacun la langue, les frais, les conditions d’inscription et la reconnaissance du diplôme avant de le recommander.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-048",
+      "title": "Haïti Futur — ressources pédagogiques numériques",
+      "category": "en-ligne",
+      "subcategory": "Ressources en créole haïtien",
+      "tags": [
+        "Créole"
+      ],
+      "url": "http://www.haitifutur.com/ressources/index.htm",
+      "summary": "Leçons scolaires gratuites et téléchargeables, notamment en créole et en français, en mathématiques et en sciences.",
+      "details": "leçons scolaires gratuites et téléchargeables, notamment en créole et en français, en mathématiques et en sciences. Destinées principalement à l’enseignement fondamental ; ce sont des supports pédagogiques plutôt qu’une formation professionnelle certifiante. Plusieurs fichiers nécessitent l’application Open-Sankoré ; vérifier la compatibilité avant téléchargement.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-049",
+      "title": "Dépannage d’ordinateur en créole haïtien — Udemy",
+      "category": "en-ligne",
+      "subcategory": "Ressources en créole haïtien",
+      "tags": [
+        "Créole"
+      ],
+      "url": "https://www.udemy.com/course/cours-de-depannage-dordinateur-en-creole-haitien",
+      "summary": "Initiation à la maintenance informatique, environ 2 h 55, avec des bases d’utilisation d’un ordinateur comme prérequis.",
+      "details": "initiation à la maintenance informatique, environ 2 h 55, avec des bases d’utilisation d’un ordinateur comme prérequis. Le titre annonce le créole haïtien mais la fiche indique « français » : confirmer la langue réelle des vidéos, le prix et l’accès depuis Haïti avant toute inscription.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": true
+    },
+    {
+      "id": "res-050",
+      "title": "HELP — admissions et bourses universitaires",
+      "category": "bourses",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://www.uhelp.net/en/admissions",
+      "summary": "Programme de bourses fondé sur le mérite et les besoins financiers, avec accompagnement des études de premier cycle.",
+      "details": "programme de bourses fondé sur le mérite et les besoins financiers, avec accompagnement des études de premier cycle. Le formulaire 2026-2027 indique notamment une moyenne d’au moins 7,8/10 de la 9e AF au NS4, des moyens limités, un âge maximal de 22 ans à l’inscription et l’exclusion des études de médecine. Ces critères et les dates concernent cette campagne : vérifier la campagne actuelle avant toute candidature. Les coordonnées et lieux de dépôt doivent aussi être vérifiés sur la page d’admission, car ils peuvent changer.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-051",
+      "title": "MPCE — bourses d’études",
+      "category": "bourses",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://mpce.gouv.ht/bourses-detudes/",
+      "summary": "Informations sur des offres de maîtrise, doctorat et formations courtes.",
+      "details": "informations sur des offres de maîtrise, doctorat et formations courtes. Le site indique que les formations courtes visent exclusivement les agents de la fonction publique haïtienne ; les critères varient selon le programme. Ne pas présenter ces offres comme des bourses ouvertes aux élèves du secondaire sans vérification.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-052",
+      "title": "MENFP — portail officiel",
+      "category": "bourses",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://menfp.gouv.ht/",
+      "summary": "Consulter les communiqués pour les éventuels appels à bourses et vérifier séparément l’éligibilité et les dates de chaque offre.",
+      "details": "consulter les communiqués pour les éventuels appels à bourses et vérifier séparément l’éligibilité et les dates de chaque offre.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-053",
+      "title": "JobPaw — offres d’emploi",
+      "category": "emploi",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://jobpaw.com/professionals/find-job",
+      "summary": "Plateforme privée d’offres permettant d’explorer les fonctions et les qualifications demandées dans des annonces.",
+      "details": "plateforme privée d’offres permettant d’explorer les fonctions et les qualifications demandées dans des annonces. Une offre ou une liste d’offres ne représente pas à elle seule l’ensemble du marché ; vérifier les dates et ne pas promettre un emploi.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-054",
+      "title": "IHSI — travail",
+      "category": "emploi",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://ihsi.gouv.ht/statistiques/statistiques_demographiques_et_sociales/travail",
+      "summary": "Rubrique statistique sur le marché du travail.",
+      "details": "rubrique statistique sur le marché du travail. Certaines sous-rubriques sont indiquées « en attente » ; ne pas supposer que des chiffres actuels sont disponibles.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    },
+    {
+      "id": "res-055",
+      "title": "OIT / ILOSTAT — profil d’Haïti",
+      "category": "emploi",
+      "subcategory": "",
+      "tags": [],
+      "url": "https://ilostat.ilo.org/fr/data/country-profiles/hti",
+      "summary": "Données et indicateurs du marché du travail.",
+      "details": "données et indicateurs du marché du travail. Pour toute statistique citée, indiquer l’année, la définition et les limites ; une donnée nationale ne garantit pas un débouché local.",
+      "verifiedAt": "2026-11-08",
+      "source": "TeknoSpace_AI_Ressources_Orientation.docx",
+      "enLigne": false
+    }
+  ]
+}

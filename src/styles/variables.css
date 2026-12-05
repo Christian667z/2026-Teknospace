@@ -1,0 +1,170 @@
+/* ==========================================================================
+   variables.css — DESIGN TOKENS CENTRALISÉS DE TEKNOSPACE
+   --------------------------------------------------------------------------
+   Palette officielle :
+   • Violet principal : #5141DF
+   • Violet profond   : #21165F
+   • Jaune accent     : #F6C945
+   • Blanc            : #FFFFFF
+   ========================================================================== */
+
+:root {
+  /* === COULEURS DE MARQUE === */
+  --color-primary: #5141df;
+  --color-primary-deep: #21165f;
+  --color-primary-strong: #3e30c4;
+  --color-primary-soft: #eeecfc;
+  --color-primary-muted: #c6bff7;
+  --color-on-primary: #ffffff;
+
+  --color-accent: #f6c945;
+  --color-accent-strong: #dda914;
+  --color-accent-soft: #fef7dc;
+  --color-on-accent: #21165f;
+
+  /* === ÉTATS SÉMANTIQUES === */
+  --color-success: #047857;
+  --color-success-soft: #ecfdf5;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-warning: #8a5600;
+  --color-warning-soft: #fef7dc;
+  --color-info: #3e30c4;
+  --color-info-soft: #eeecfc;
+
+  /* === SURFACES ET NEUTRES === */
+  --color-bg: #f6f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f8fd;
+  --color-surface-3: #eceaf8;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-2: 248 248 253;
+  --rgb-surface-3: 236 234 248;
+
+  --color-border: #e5e3f2;
+  --color-border-strong: #cfcbe8;
+  --color-text: #141033;
+  --color-text-soft: #36305e;
+  --color-muted: #5f5b7d;
+  --color-inverse: #ffffff;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.14);
+  --color-on-primary-muted: rgba(255, 255, 255, 0.08);
+  --color-overlay: rgba(17, 13, 49, 0.62);
+
+  /* === COULEURS DES SÉRIES (module Nouveau Secondaire) === */
+  --serie-svt: #0f766e;
+  --serie-svt-soft: #ccfbf1;
+  --serie-smp: #5141df;
+  --serie-smp-soft: #eeecfc;
+  --serie-ses: #b45309;
+  --serie-ses-soft: #fef3c7;
+  --serie-lla: #be185d;
+  --serie-lla-soft: #fce7f3;
+  --serie-tech: #21165f;
+  --serie-tech-soft: #e6e2fa;
+  --serie-peda: #0369a1;
+  --serie-peda-soft: #e0f2fe;
+
+  /* === TYPOGRAPHIE === */
+  --font-title: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, monospace;
+
+  /* === RAYONS & ESPACEMENTS === */
+  --radius-card: 18px;
+  --radius-soft: 12px;
+  --radius-pill: 999px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  /* === OMBRES, DÉGRADÉS & TRANSITIONS === */
+  --shadow-card: 0 1px 2px rgba(33, 22, 95, 0.04), 0 8px 24px rgba(33, 22, 95, 0.05);
+  --shadow-lift: 0 18px 42px rgba(33, 22, 95, 0.14);
+  --shadow-glow: 0 18px 54px rgba(81, 65, 223, 0.25);
+
+  --gradient-primary: linear-gradient(135deg, #5141df 0%, #3728ab 55%, #21165f 100%);
+  --gradient-hero: radial-gradient(circle at 18% 12%, rgba(81, 65, 223, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 10%, rgba(246, 201, 69, 0.18), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #f6f6fb 100%);
+  --gradient-accent: linear-gradient(135deg, #fae08c 0%, #f6c945 100%);
+
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* === MISE EN PAGE UNIFIÉE === */
+  --topbar-height: 68px;
+  --mobile-nav-height: 64px;
+  --content-max: 1180px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-primary: #7b6ef6;
+  --color-primary-deep: #21165f;
+  --color-primary-strong: #968bf9;
+  --color-primary-soft: #221c52;
+  --color-primary-muted: #42398a;
+  --color-on-primary: #ffffff;
+
+  --color-accent: #f6c945;
+  --color-accent-strong: #f9d66e;
+  --color-accent-soft: #362c12;
+  --color-on-accent: #21165f;
+
+  --color-success: #34d399;
+  --color-success-soft: #12372f;
+  --color-danger: #f87171;
+  --color-danger-soft: #3d1d25;
+  --color-warning: #f6c945;
+  --color-warning-soft: #362c12;
+  --color-info: #a59bff;
+  --color-info-soft: #221c52;
+
+  --color-bg: #08061a;
+  --color-surface: #110e2e;
+  --color-surface-2: #181440;
+  --color-surface-3: #221d54;
+  --rgb-surface: 17 14 46;
+  --rgb-surface-2: 24 20 64;
+  --rgb-surface-3: 34 29 84;
+
+  --color-border: #2a245d;
+  --color-border-strong: #3d357e;
+  --color-text: #f7f6ff;
+  --color-text-soft: #dad7f4;
+  --color-muted: #9f99c7;
+  --color-inverse: #08061a;
+  --color-on-primary-soft: rgba(255, 255, 255, 0.14);
+  --color-on-primary-muted: rgba(255, 255, 255, 0.08);
+  --color-overlay: rgba(4, 3, 15, 0.76);
+
+  --serie-svt: #2dd4bf;
+  --serie-svt-soft: #123c3c;
+  --serie-smp: #8f84ff;
+  --serie-smp-soft: #221c52;
+  --serie-ses: #f6c945;
+  --serie-ses-soft: #3a2b13;
+  --serie-lla: #f472b6;
+  --serie-lla-soft: #3c1e30;
+  --serie-tech: #b3aaff;
+  --serie-tech-soft: #2c2350;
+  --serie-peda: #38bdf8;
+  --serie-peda-soft: #123045;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 22px 48px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 18px 54px rgba(123, 110, 246, 0.28);
+
+  --gradient-primary: linear-gradient(135deg, #5141df 0%, #3728ab 55%, #21165f 100%);
+  --gradient-hero: radial-gradient(circle at 18% 12%, rgba(123, 110, 246, 0.22), transparent 36%),
+    radial-gradient(circle at 88% 10%, rgba(246, 201, 69, 0.12), transparent 28%),
+    linear-gradient(180deg, #110e2e 0%, #09071e 100%);
+  --gradient-accent: linear-gradient(135deg, #d9a416 0%, #f6c945 100%);
+
+  color-scheme: dark;
+}

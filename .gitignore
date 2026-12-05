@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+!.env.production
+!.env.demo
+.DS_Store
+server/data/*.sqlite
+server/data/*.sqlite-*
+server/storage/*
+!server/storage/.gitkeep
+
+# Sauvegardes locales (archives et snapshots de base)
+sauvegardes/
+.vercel

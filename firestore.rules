@@ -1,0 +1,375 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'kernssanon@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidListItem(list, idx) {
+      return list.size() <= idx || (list[idx] is string && list[idx].size() >= 1 && list[idx].size() <= 80);
+    }
+
+    function isValidList3(list) {
+      return list is list && list.size() <= 3 &&
+        isValidListItem(list, 0) && isValidListItem(list, 1) && isValidListItem(list, 2);
+    }
+
+    function isValidList12(list) {
+      return list is list && list.size() <= 12 &&
+        isValidListItem(list, 0) && isValidListItem(list, 1) && isValidListItem(list, 2) &&
+        isValidListItem(list, 3) && isValidListItem(list, 4) && isValidListItem(list, 5) &&
+        isValidListItem(list, 6) && isValidListItem(list, 7) && isValidListItem(list, 8) &&
+        isValidListItem(list, 9) && isValidListItem(list, 10) && isValidListItem(list, 11);
+    }
+
+    function isValidList30(list) {
+      return list is list && list.size() <= 30 &&
+        isValidListItem(list, 0) && isValidListItem(list, 1) && isValidListItem(list, 2) &&
+        isValidListItem(list, 3) && isValidListItem(list, 4) && isValidListItem(list, 5) &&
+        isValidListItem(list, 6) && isValidListItem(list, 7) && isValidListItem(list, 8) &&
+        isValidListItem(list, 9) && isValidListItem(list, 10) && isValidListItem(list, 11) &&
+        isValidListItem(list, 12) && isValidListItem(list, 13) && isValidListItem(list, 14) &&
+        isValidListItem(list, 15) && isValidListItem(list, 16) && isValidListItem(list, 17) &&
+        isValidListItem(list, 18) && isValidListItem(list, 19) && isValidListItem(list, 20) &&
+        isValidListItem(list, 21) && isValidListItem(list, 22) && isValidListItem(list, 23) &&
+        isValidListItem(list, 24) && isValidListItem(list, 25) && isValidListItem(list, 26) &&
+        isValidListItem(list, 27) && isValidListItem(list, 28) && isValidListItem(list, 29);
+    }
+
+    function isValidBoundedStringList(data, key, maxItems) {
+      return !(key in data) || (
+        (maxItems == 3 && isValidList3(data[key])) ||
+        (maxItems == 12 && isValidList12(data[key])) ||
+        (maxItems == 30 && isValidList30(data[key]))
+      );
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'firstName', 'langue', 'authProvider', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid',
+          'firstName',
+          'photoURL',
+          'level',
+          'region',
+          'department',
+          'commune',
+          'school',
+          'academicNotes',
+          'langue',
+          'interests',
+          'goals',
+          'constraints',
+          'authProvider',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.firstName is string &&
+        data.firstName.size() >= 1 &&
+        data.firstName.size() <= 80 &&
+        data.langue is string &&
+        data.langue in ['fr', 'ht', 'en', 'es'] &&
+        data.authProvider is string &&
+        data.authProvider in ['google', 'password'] &&
+        isValidOptionalString(data, 'photoURL', 500) &&
+        isValidOptionalString(data, 'level', 40) &&
+        isValidOptionalString(data, 'region', 60) &&
+        isValidOptionalString(data, 'department', 60) &&
+        isValidOptionalString(data, 'commune', 80) &&
+        isValidOptionalString(data, 'school', 120) &&
+        isValidOptionalString(data, 'academicNotes', 600) &&
+        isValidBoundedStringList(data, 'interests', 12) &&
+        isValidBoundedStringList(data, 'goals', 12) &&
+        isValidBoundedStringList(data, 'constraints', 12) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'emailVerified', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'emailVerified', 'updatedAt']) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 200 &&
+        data.emailVerified is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidJourneyPreferences(data, userId) {
+      return data.keys().hasAll(['uid', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid',
+          'savedSeriesIds',
+          'comparedSeriesIds',
+          'checklistIds',
+          'savedResourceIds',
+          'edumapsFavoriteIds',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidBoundedStringList(data, 'savedSeriesIds', 12) &&
+        isValidBoundedStringList(data, 'comparedSeriesIds', 3) &&
+        isValidBoundedStringList(data, 'checklistIds', 30) &&
+        isValidBoundedStringList(data, 'savedResourceIds', 30) &&
+        isValidBoundedStringList(data, 'edumapsFavoriteIds', 30) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAssessmentPreferences(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'level',
+          'completedAt',
+          'subjects',
+          'interests',
+          'constraints',
+          'goal',
+          'region',
+          'recommendedSeriesIds',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'level',
+          'completedAt',
+          'subjects',
+          'interests',
+          'constraints',
+          'goal',
+          'region',
+          'recommendedSeriesIds',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        data.level is string && data.level.size() <= 40 &&
+        data.completedAt is string && data.completedAt.size() <= 40 &&
+        data.goal is string && data.goal.size() <= 80 &&
+        data.region is string && data.region.size() <= 80 &&
+        isValidList12(data.subjects) &&
+        isValidList12(data.interests) &&
+        isValidList12(data.constraints) &&
+        isValidList12(data.recommendedSeriesIds) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSupportMessage(data, messageId) {
+      return data.keys().hasAll(['id', 'uid', 'senderName', 'subject', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'uid', 'senderName', 'subject', 'message', 'status', 'adminNote', 'createdAt', 'updatedAt']) &&
+        data.id is string &&
+        data.id == messageId &&
+        data.uid is string &&
+        data.uid.size() >= 1 &&
+        data.uid.size() <= 128 &&
+        data.senderName is string &&
+        data.senderName.size() <= 80 &&
+        data.subject is string &&
+        data.subject.size() >= 1 &&
+        data.subject.size() <= 140 &&
+        data.message is string &&
+        data.message.size() >= 1 &&
+        data.message.size() <= 1500 &&
+        data.status is string &&
+        data.status in ['open', 'resolved'] &&
+        isValidOptionalString(data, 'adminNote', 500) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if (isSignedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+
+      allow create: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'firstName',
+              'photoURL',
+              'level',
+              'region',
+              'department',
+              'commune',
+              'school',
+              'academicNotes',
+              'langue',
+              'interests',
+              'goals',
+              'constraints',
+              'authProvider',
+              'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+
+      allow delete: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin());
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'info' &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidPrivateInfo(incoming(), userId) &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          docId == 'info' &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          isValidPrivateInfo(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['email', 'emailVerified', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedUser() && (isOwner(userId) || isAdmin());
+      }
+
+      match /preferences/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          incoming().updatedAt == request.time &&
+          (
+            (docId == 'journey' && isValidJourneyPreferences(incoming(), userId)) ||
+            (docId == 'assessment' && isValidAssessmentPreferences(incoming(), userId))
+          );
+
+        allow update: if isValidId(userId) &&
+          isValidId(docId) &&
+          isVerifiedUser() &&
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          (
+            (
+              docId == 'journey' &&
+              isValidJourneyPreferences(incoming(), userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'savedSeriesIds',
+                'comparedSeriesIds',
+                'checklistIds',
+                'savedResourceIds',
+                'edumapsFavoriteIds',
+                'updatedAt'
+              ])
+            ) ||
+            (
+              docId == 'assessment' &&
+              isValidAssessmentPreferences(incoming(), userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'level',
+                'completedAt',
+                'subjects',
+                'interests',
+                'constraints',
+                'goal',
+                'region',
+                'recommendedSeriesIds',
+                'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedUser() && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    match /support_messages/{messageId} {
+      allow get: if isValidId(messageId) && ((isSignedIn() && existing().uid == request.auth.uid) || isAdmin());
+      allow list: if (isSignedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+
+      allow create: if isValidId(messageId) &&
+        isVerifiedUser() &&
+        isValidSupportMessage(incoming(), messageId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(messageId) &&
+        isVerifiedUser() &&
+        isValidSupportMessage(incoming(), messageId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']) &&
+        isAdmin();
+
+      allow delete: if isValidId(messageId) && isVerifiedUser() && (existing().uid == request.auth.uid || isAdmin());
+    }
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "meta": {
+    "title": "Les filières du Nouveau Secondaire en Haïti",
+    "version": "1.0",
+    "verifiedAt": "2026-11-14",
+    "sourceDocument": "Étude documentaire TeknoSpace — filières du Nouveau Secondaire",
+    "disclaimer": "Les débouchés et profils sont des pistes. Une série ne garantit ni admission, ni emploi. Vérifiez auprès du MENFP, de la Direction départementale et de l’école.",
+    "language": "fr"
+  },
+  "organisation": {
+    "duree": "4 ans",
+    "resume": "Le Nouveau Secondaire s’organise de la NS1 à la NS4. Les premières années consolident un tronc commun ; la série devient progressivement le cadre du parcours jusqu’au baccalauréat.",
+    "etapes": [
+      {
+        "id": "ns1",
+        "titre": "NS1",
+        "sous_titre": "Tronc commun",
+        "description": "Consolidation des savoirs fondamentaux et découverte des grands domaines. L’élève apprend à travailler autrement : mobiliser des compétences, pas seulement réciter.",
+        "statut": "tronc commun"
+      },
+      {
+        "id": "ns2",
+        "titre": "NS2",
+        "sous_titre": "Tronc commun",
+        "description": "Approfondissement du tronc commun. Les matières scientifiques, littéraires et sociales restent largement partagées.",
+        "statut": "tronc commun"
+      },
+      {
+        "id": "ns3",
+        "titre": "NS3",
+        "sous_titre": "Orientation et approfondissement",
+        "description": "Le choix de la série devient structurant. Les dominantes se précisent, sans que les matières communes disparaissent.",
+        "statut": "orientation"
+      },
+      {
+        "id": "ns4",
+        "titre": "NS4",
+        "sous_titre": "Série et baccalauréat",
+        "description": "Dernière année du parcours. L’élève prépare le baccalauréat et commence à préciser ses poursuites d’études.",
+        "statut": "série"
+      }
+    ],
+    "tronc_commun": [
+      {
+        "matiere": "Français",
+        "description": "Compréhension, expression écrite et orale, littérature."
+      },
+      {
+        "matiere": "Mathématiques",
+        "description": "Raisonnement, calcul, résolution de problèmes."
+      },
+      {
+        "matiere": "Sciences expérimentales",
+        "description": "Sciences de la vie et de la Terre, physique et chimie selon les programmes."
+      },
+      {
+        "matiere": "Sciences humaines et sociales",
+        "description": "Histoire, géographie et éducation à la citoyenneté."
+      },
+      {
+        "matiere": "Langues",
+        "description": "Créole, français et langue étrangère selon l’établissement."
+      },
+      {
+        "matiere": "Éducation physique et artistique",
+        "description": "Activités physiques, expression artistique et culture."
+      }
+    ],
+    "acces": {
+      "condition": "Accès après la 9e année fondamentale",
+      "description": "Le document de référence mentionne l’accès au Nouveau Secondaire après la 9e AF. Les documents à fournir et les dates précises relèvent de la circulaire annuelle du MENFP et de l’établissement.",
+      "a_verifier": [
+        "La circulaire de l’année en cours",
+        "Les conditions propres à l’école",
+        "La disponibilité réelle de la série souhaitée"
+      ]
+    },
+    "approche_par_competences": {
+      "titre": "Une approche par compétences",
+      "description": "Les programmes récents visent des compétences mobilisables : analyser une situation, chercher une information fiable, argumenter, travailler avec d’autres et réaliser une production. Les matières restent les supports de ces compétences.",
+      "ce_que_cela_change": [
+        "Des situations d’apprentissage plus concrètes",
+        "Une place importante de l’oral et de la production écrite",
+        "Un travail régulier, pas seulement la mémorisation avant l’examen"
+      ],
+      "limite": "L’application varie selon les écoles et les moyens disponibles. Les documents publics ne permettent pas de garantir la même mise en œuvre partout."
+    }
+  },
+  "series_generales": [
+    {
+      "id": "svt",
+      "sigle": "SVT",
+      "nom": "Sciences de la Vie et de la Terre",
+      "couleur_suggeree": "svt",
+      "type": "generale",
+      "statut": "documentée",
+      "phrase": "Comprendre le vivant, la santé et l’environnement.",
+      "signification": "La série SVT met l’accent sur les sciences de la vie et de la Terre, avec un socle de mathématiques, de physique-chimie et de matières générales. Elle ne délivre pas de qualification médicale : elle prépare une poursuite d’études qui peut, selon les résultats et les concours, mener vers la santé ou l’agronomie.",
+      "objectifs": [
+        "Développer une démarche d’observation et d’expérimentation",
+        "Comprendre les grands phénomènes du vivant et de l’environnement",
+        "Préparer des poursuites d’études en sciences de la santé, agronomie, environnement ou éducation",
+        "Renforcer l’analyse de données et le raisonnement scientifique"
+      ],
+      "matieres_dominantes": [
+        "Sciences de la vie et de la Terre",
+        "Physique et chimie",
+        "Mathématiques",
+        "Français"
+      ],
+      "competences": [
+        "Observer et décrire un phénomène biologique",
+        "Formuler une hypothèse et la vérifier",
+        "Lire un graphique ou un tableau de données",
+        "Communiquer un raisonnement scientifique"
+      ],
+      "debouches": [
+        "Études en sciences de la santé, sous réserve des concours et prérequis",
+        "Agronomie, environnement et ressources naturelles",
+        "Biologie, chimie et sciences expérimentales",
+        "Éducation et vulgarisation scientifique"
+      ],
+      "profil": "Un élève curieux du vivant, à l’aise avec l’observation et prêt à fournir un travail régulier en sciences. L’intérêt pour les laboratoires, la santé ou l’environnement est un bon point de départ.",
+      "vigilance": "SVT ne signifie pas « diplôme médical ». Les études de santé sont sélectives et les universités peuvent imposer leurs propres prérequis, concours et frais. Vérifiez aussi l’accès aux laboratoires dans l’école.",
+      "epreuves_historiques": {
+        "periode": "2018-2019",
+        "etiquette": "source historique, à vérifier",
+        "matieres": [
+          "Sciences de la vie et de la Terre",
+          "Physique",
+          "Chimie",
+          "Mathématiques"
+        ],
+        "observation": "Les archives de 2018-2019 servent de repères documentaires. Elles ne constituent ni le programme actuel ni le règlement de l’examen de cette année."
+      },
+      "source": "Document de travail TeknoSpace sur les filières du Nouveau Secondaire ; MENFP",
+      "mots_cles_ressources": ["santé", "médecine", "infirm", "agronomie", "environnement", "biologie", "université"]
+    },
+    {
+      "id": "smp",
+      "sigle": "SMP",
+      "nom": "Sciences Mathématiques et Physiques",
+      "couleur_suggeree": "smp",
+      "type": "generale",
+      "statut": "documentée",
+      "phrase": "Résoudre, modéliser et construire avec les sciences.",
+      "signification": "La série SMP renforce les mathématiques et la physique, avec la chimie et les matières générales. Elle constitue un appui fréquent pour les études d’ingénierie, d’informatique ou de sciences, mais elle n’est pas en elle-même une série informatique.",
+      "objectifs": [
+        "Développer le raisonnement mathématique et la modélisation",
+        "Comprendre les lois physiques et leur application",
+        "Préparer les études scientifiques et techniques",
+        "Renforcer la persévérance face à des problèmes complexes"
+      ],
+      "matieres_dominantes": [
+        "Mathématiques",
+        "Physique",
+        "Chimie",
+        "Sciences de l’ingénieur ou technologie selon l’école"
+      ],
+      "competences": [
+        "Modéliser une situation par des équations",
+        "Interpréter des résultats et des unités",
+        "Décomposer un problème complexe",
+        "Utiliser des outils numériques avec discernement"
+      ],
+      "debouches": [
+        "Écoles d’ingénierie et sciences appliquées",
+        "Informatique et sciences des données, selon les prérequis",
+        "Architecture, géométrie et construction",
+        "Mathématiques, physique, statistique et enseignement"
+      ],
+      "profil": "Un élève qui aime chercher, démontrer et résoudre des problèmes. Il n’est pas nécessaire d’être déjà le meilleur en maths : l’envie de travailler régulièrement compte davantage.",
+      "vigilance": "SMP n’est pas une série informatique et ne garantit pas l’admission en génie ou en informatique. Les écoles et universités peuvent exiger des matières, des notes ou des concours particuliers. Confirmez les prérequis avant de choisir.",
+      "epreuves_historiques": {
+        "periode": "2018-2019",
+        "etiquette": "source historique, à vérifier",
+        "matieres": [
+          "Mathématiques",
+          "Physique",
+          "Chimie",
+          "Français"
+        ],
+        "observation": "Les intitulés proviennent de documents historiques. Vérifiez la circulaire annuelle du MENFP pour les épreuves en vigueur."
+      },
+      "source": "Document de travail TeknoSpace sur les filières du Nouveau Secondaire ; MENFP",
+      "mots_cles_ressources": ["informatique", "ingénieur", "inuk", "esih", "unitech", "technologie", "maths", "architecture"]
+    },
+    {
+      "id": "ses",
+      "sigle": "SES",
+      "nom": "Sciences Économiques et Sociales",
+      "couleur_suggeree": "ses",
+      "type": "generale",
+      "statut": "documentée",
+      "phrase": "Comprendre les sociétés, l’économie et les organisations.",
+      "signification": "La série SES associe économie, sciences sociales, histoire-géographie et un socle de mathématiques et de langues. Elle ouvre vers des études de gestion, de droit, de sciences sociales ou d’administration, sans délivrer de certification comptable.",
+      "objectifs": [
+        "Comprendre les mécanismes économiques et sociaux",
+        "Analyser une situation avec des données et des arguments",
+        "Développer une culture juridique et citoyenne",
+        "Préparer des poursuites d’études en gestion, droit ou sciences sociales"
+      ],
+      "matieres_dominantes": [
+        "Sciences économiques",
+        "Histoire et géographie",
+        "Mathématiques",
+        "Français et langues"
+      ],
+      "competences": [
+        "Lire et interpréter des données économiques",
+        "Construire une argumentation structurée",
+        "Comprendre des notions juridiques de base",
+        "Analyser une organisation ou un marché"
+      ],
+      "debouches": [
+        "Gestion, administration et commerce",
+        "Droit et sciences politiques, selon les prérequis",
+        "Sciences sociales, sociologie et communication",
+        "Comptabilité ou finance, avec une formation complémentaire"
+      ],
+      "profil": "Un élève intéressé par les questions de société, l’actualité, les entreprises ou la justice. Lire, argumenter et comparer des sources sont des atouts.",
+      "vigilance": "SES ne mène pas automatiquement à la comptabilité ni à un diplôme professionnel. Certaines formations exigent des mathématiques ou une certification supplémentaire. Vérifiez les prérequis de chaque établissement.",
+      "epreuves_historiques": {
+        "periode": "2018-2019",
+        "etiquette": "source historique, à vérifier",
+        "matieres": [
+          "Sciences économiques",
+          "Histoire",
+          "Géographie",
+          "Mathématiques"
+        ],
+        "observation": "Les épreuves historiques donnent une idée des matières travaillées, pas des modalités actuelles d’examen."
+      },
+      "source": "Document de travail TeknoSpace sur les filières du Nouveau Secondaire ; MENFP",
+      "mots_cles_ressources": ["gestion", "commerce", "droit", "économie", "administration", "comptab", "université"]
+    },
+    {
+      "id": "lla",
+      "sigle": "LLA",
+      "nom": "Lettres, Langues et Arts",
+      "couleur_suggeree": "lla",
+      "type": "generale",
+      "statut": "documentée",
+      "phrase": "Lire, écrire, traduire et créer.",
+      "signification": "La série LLA développe les lettres, les langues et l’expression artistique. Elle conserve un socle de mathématiques et de sciences ; elle n’est donc pas « sans sciences ». Les profils peuvent mener vers l’enseignement, la traduction, la communication ou la culture.",
+      "objectifs": [
+        "Développer la maîtrise des langues et de l’argumentation",
+        "Comprendre les textes littéraires et les contextes culturels",
+        "Renforcer l’expression écrite et orale",
+        "Préparer des études en lettres, langues, communication ou éducation"
+      ],
+      "matieres_dominantes": [
+        "Français et littérature",
+        "Langues étrangères",
+        "Histoire et géographie",
+        "Arts et expression"
+      ],
+      "competences": [
+        "Analyser un texte et défendre une interprétation",
+        "Rédiger clairement pour différents publics",
+        "Communiquer à l’oral et en plusieurs langues",
+        "Situer une œuvre dans son contexte culturel"
+      ],
+      "debouches": [
+        "Enseignement et sciences de l’éducation",
+        "Langues, traduction et interprétation",
+        "Communication, journalisme et culture",
+        "Droit, sciences sociales ou administration, selon les prérequis"
+      ],
+      "profil": "Un élève qui aime lire, écrire, discuter, apprendre des langues ou créer. La régularité dans l’expression écrite et l’ouverture aux autres cultures sont des atouts.",
+      "vigilance": "LLA ne signifie pas « sans mathématiques » ni « sans sciences ». Les études de langues peuvent exiger un niveau avancé dans une langue et certaines universités imposent des tests. Renseignez-vous avant de choisir.",
+      "epreuves_historiques": {
+        "periode": "2018-2019",
+        "etiquette": "source historique, à vérifier",
+        "matieres": [
+          "Français",
+          "Littérature",
+          "Langue étrangère",
+          "Histoire et géographie"
+        ],
+        "observation": "Le détail des épreuves et les barèmes ne sont pas disponibles dans nos sources récentes. Consultez la circulaire annuelle."
+      },
+      "source": "Document de travail TeknoSpace sur les filières du Nouveau Secondaire ; MENFP",
+      "mots_cles_ressources": ["langue", "anglais", "français", "communication", "journal", "traduction", "enseignement", "arts"]
+    }
+  ],
+  "series_technologiques": [
+    {
+      "id": "sti",
+      "sigle": "STI",
+      "nom": "Sciences et technologies industrielles",
+      "couleur_suggeree": "tech",
+      "type": "technologique",
+      "statut": "annoncée",
+      "annonce": "Annoncée par le MENFP en septembre 2024",
+      "phrase": "Comprendre la fabrication, l’énergie et les systèmes techniques.",
+      "signification": "Série technologique annoncée dans la communication du MENFP de septembre 2024. L’intitulé complet et le programme détaillé doivent être confirmés dans les documents officiels.",
+      "objectifs": [
+        "Développer des compétences techniques et pratiques",
+        "Relier sciences, matériaux, énergie et production",
+        "Préparer une insertion ou une poursuite d’études techniques"
+      ],
+      "matieres_dominantes": [
+        "Sciences et technologie industrielle",
+        "Mathématiques",
+        "Physique",
+        "Ateliers ou travaux pratiques"
+      ],
+      "competences": [
+        "Lire un plan ou un schéma technique",
+        "Appliquer des règles de sécurité",
+        "Réaliser et contrôler une opération technique"
+      ],
+      "debouches": [
+        "Formations techniques industrielles",
+        "Maintenance, production et énergie, selon l’offre locale",
+        "Poursuite d’études technologiques, sous réserve d’ouverture effective"
+      ],
+      "profil": "Un élève qui aime construire, comprendre le fonctionnement des machines et travailler de ses mains, avec une base scientifique.",
+      "vigilance": "Série annoncée, pas nécessairement ouverte dans votre école. Les ateliers, équipements et enseignants disponibles conditionnent l’offre réelle.",
+      "source": "Communication MENFP du 10 septembre 2024 (référence citée dans le document fourni)"
+    },
+    {
+      "id": "stt",
+      "sigle": "STT",
+      "nom": "Sciences et technologies du tertiaire",
+      "couleur_suggeree": "tech",
+      "type": "technologique",
+      "statut": "annoncée",
+      "annonce": "Annoncée par le MENFP en septembre 2024",
+      "phrase": "Organiser, communiquer et gérer des services.",
+      "signification": "Série technologique annoncée en septembre 2024. Elle est orientée vers les activités de service et de gestion. Son intitulé exact et son programme doivent être vérifiés dans les documents officiels.",
+      "objectifs": [
+        "Développer des compétences de gestion et de communication",
+        "Comprendre les activités de service et d’entreprise",
+        "Préparer une insertion professionnelle ou une poursuite d’études"
+      ],
+      "matieres_dominantes": [
+        "Économie et gestion",
+        "Communication",
+        "Mathématiques appliquées",
+        "Informatique bureautique"
+      ],
+      "competences": [
+        "Communiquer avec différents publics",
+        "Organiser des informations et des documents",
+        "Utiliser des outils numériques professionnels"
+      ],
+      "debouches": [
+        "Formations en gestion et administration",
+        "Métiers de service, communication et commerce, selon l’offre",
+        "Poursuite d’études tertiaires, sous réserve d’ouverture effective"
+      ],
+      "profil": "Un élève organisé, à l’aise avec les gens et intéressé par les services, le commerce ou la gestion.",
+      "vigilance": "Série annoncée. Vérifiez l’ouverture réelle et les équipements disponibles avant toute inscription ou déplacement.",
+      "source": "Communication MENFP du 10 septembre 2024 (référence citée dans le document fourni)"
+    },
+    {
+      "id": "stdr",
+      "sigle": "STDR",
+      "nom": "Sciences et technologies du développement rural",
+      "couleur_suggeree": "tech",
+      "type": "technologique",
+      "statut": "annoncée",
+      "annonce": "Annoncée par le MENFP en septembre 2024",
+      "phrase": "Produire, transformer et valoriser les ressources locales.",
+      "signification": "Série technologique annoncée en septembre 2024, orientée vers l’agriculture, l’environnement et le développement local. L’intitulé complet et le programme doivent être confirmés.",
+      "objectifs": [
+        "Développer des compétences agricoles et environnementales",
+        "Comprendre la transformation et la valorisation des ressources",
+        "Préparer des activités de production ou une poursuite d’études"
+      ],
+      "matieres_dominantes": [
+        "Sciences agricoles",
+        "Sciences de l’environnement",
+        "Mathématiques et sciences",
+        "Travaux pratiques"
+      ],
+      "competences": [
+        "Observer un milieu et identifier des contraintes",
+        "Appliquer des pratiques de production responsables",
+        "Tenir des données et suivre un projet"
+      ],
+      "debouches": [
+        "Formations agricoles et environnementales",
+        "Production, transformation et développement local, selon l’offre",
+        "Poursuite d’études en agronomie ou environnement"
+      ],
+      "profil": "Un élève intéressé par la terre, l’agriculture, l’environnement et les projets utiles à sa région.",
+      "vigilance": "Série annoncée. L’offre dépend fortement du territoire et des écoles. Ne supposez pas qu’une école proche propose cette série.",
+      "source": "Communication MENFP du 10 septembre 2024 (référence citée dans le document fourni)"
+    },
+    {
+      "id": "stms",
+      "sigle": "STMS",
+      "nom": "Sciences et technologies médico-sociales",
+      "couleur_suggeree": "tech",
+      "type": "technologique",
+      "statut": "annoncée",
+      "annonce": "Annoncée par le MENFP en septembre 2024",
+      "phrase": "Accompagner, soigner et prendre soin des personnes.",
+      "signification": "Série technologique annoncée en septembre 2024, orientée vers les services à la personne et le domaine médico-social. Elle ne remplace pas une formation professionnelle de santé certifiée.",
+      "objectifs": [
+        "Développer des compétences de soin et d’accompagnement",
+        "Comprendre les besoins des personnes et des communautés",
+        "Préparer une poursuite d’études ou une formation spécialisée"
+      ],
+      "matieres_dominantes": [
+        "Biologie et santé",
+        "Sciences sociales",
+        "Communication",
+        "Travaux pratiques encadrés"
+      ],
+      "competences": [
+        "Accueillir et communiquer avec respect",
+        "Appliquer des règles d’hygiène et de sécurité",
+        "Observer et transmettre une information fiable"
+      ],
+      "debouches": [
+        "Formations médico-sociales et de soin",
+        "Accompagnement et services à la personne, selon l’offre",
+        "Poursuite d’études en santé ou sciences sociales, sous conditions"
+      ],
+      "profil": "Un élève patient, à l’écoute, intéressé par le soin et le contact humain.",
+      "vigilance": "La série n’est pas un diplôme médical. Les actes de soin et les stages sont encadrés. Vérifiez les autorisations, les prérequis et l’ouverture réelle de la filière.",
+      "source": "Communication MENFP du 10 septembre 2024 (référence citée dans le document fourni)"
+    },
+    {
+      "id": "si",
+      "sigle": "SI",
+      "nom": "Systèmes informatiques",
+      "couleur_suggeree": "tech",
+      "type": "technologique",
+      "statut": "annoncée",
+      "annonce": "Annoncée par le MENFP en septembre 2024",
+      "phrase": "Comprendre les systèmes numériques et les outils informatiques.",
+      "signification": "Série technologique annoncée en septembre 2024, orientée vers les systèmes informatiques. Elle ne remplace pas les formations supérieures en informatique et son ouverture doit être confirmée école par école.",
+      "objectifs": [
+        "Comprendre le fonctionnement des systèmes informatiques",
+        "Développer une démarche logique et rigoureuse",
+        "Préparer une poursuite d’études en informatique ou une insertion technique"
+      ],
+      "matieres_dominantes": [
+        "Informatique",
+        "Mathématiques",
+        "Sciences",
+        "Travaux pratiques"
+      ],
+      "competences": [
+        "Utiliser un environnement numérique",
+        "Décomposer un problème logique",
+        "Appliquer des règles de sécurité et de confidentialité"
+      ],
+      "debouches": [
+        "Formations techniques en informatique",
+        "Support et maintenance informatique, selon l’offre",
+        "Poursuite d’études en informatique, sous réserve des prérequis"
+      ],
+      "profil": "Un élève curieux du numérique, patient, logique et prêt à travailler avec des outils qui évoluent vite.",
+      "vigilance": "Série annoncée. L’accès aux ordinateurs, à Internet et aux enseignants formés est indispensable. Ne confondez pas SMP, SI et un diplôme d’ingénieur informatique.",
+      "source": "Communication MENFP du 10 septembre 2024 (référence citée dans le document fourni)"
+    }
+  ],
+  "filiere_pedagogique": {
+    "id": "pedagogique",
+    "nom": "Filière pédagogique",
+    "type": "pedagogique",
+    "statut": "non_stabilise",
+    "statut_label": "Statut non stabilisé",
+    "description": "La filière pédagogique est mentionnée dans les documents de réforme. Son organisation, son sigle et son déploiement ne sont pas stabilisés dans les sources disponibles. Elle ne doit pas être présentée comme une cinquième série générale.",
+    "ce_que_nous_savons": [
+      "Elle est associée à la préparation aux métiers de l’enseignement ou de l’éducation.",
+      "Elle apparaît dans des documents de réforme du secondaire.",
+      "Son statut opérationnel et son programme ne sont pas confirmés par nos sources."
+    ],
+    "a_ne_pas_faire": [
+      "Ne pas inventer de sigle officiel.",
+      "Ne pas la présenter comme une série déjà ouverte partout.",
+      "Ne pas l’utiliser dans un formulaire officiel sans confirmation."
+    ],
+    "source": "Document de travail TeknoSpace sur les filières du Nouveau Secondaire"
+  },
+  "guide_choix": {
+    "titre": "Choisir de façon responsable",
+    "introduction": "Une série est un cadre d’apprentissage, pas une promesse d’emploi. Le choix se construit avec des informations vérifiées et des personnes qui connaissent l’école.",
+    "etapes": [
+      {
+        "id": "etape-1",
+        "titre": "Clarifier ce que tu aimes et ce que tu veux éviter",
+        "description": "Note les matières qui te motivent, les activités que tu aimes et les contraintes réelles (temps, budget, distance). Une série n’a pas besoin d’être « facile » pour être adaptée.",
+        "actions": ["Relire tes résultats du questionnaire", "Discuter avec une personne de confiance"]
+      },
+      {
+        "id": "etape-2",
+        "titre": "Vérifier l’offre réelle dans ton école",
+        "description": "Demande si la série est ouverte, avec quels enseignants, quels ateliers et quels supports. Une annonce nationale ne garantit pas une ouverture locale.",
+        "actions": ["Appeler ou visiter l’école", "Demander la liste des séries de l’année"]
+      },
+      {
+        "id": "etape-3",
+        "titre": "Comparer les exigences et les poursuites",
+        "description": "Regarde les matières dominantes, les compétences, les prérequis des formations visées et les frais éventuels. Compare au moins deux options.",
+        "actions": ["Ouvrir le comparateur", "Noter les prérequis de chaque poursuite"]
+      },
+      {
+        "id": "etape-4",
+        "titre": "Parler à des personnes ressources",
+        "description": "Un enseignant, un conseiller, un ancien élève ou un professionnel peut expliquer le quotidien d’une filière. Pose des questions précises et vérifie les réponses.",
+        "actions": ["Préparer trois questions", "Rencontrer un conseiller ou un enseignant"]
+      },
+      {
+        "id": "etape-5",
+        "titre": "Décider avec un plan B",
+        "description": "Choisis en tenant compte de l’offre confirmée et garde une alternative. Les parcours peuvent évoluer : une passerelle ou une formation complémentaire reste possible.",
+        "actions": ["Vérifier la date d’inscription", "Garder une deuxième option réaliste"]
+      }
+    ],
+    "questions": [
+      "Cette série est-elle réellement ouverte dans mon école cette année ?",
+      "Quels sont les prérequis et les documents demandés ?",
+      "Quelles matières et quel volume horaire sont prévus ?",
+      "Quelles poursuites d’études les anciens élèves ont-ils choisies ?",
+      "Quels frais, transports et supports sont à prévoir ?",
+      "Existe-t-il des cours du soir ou des options proches de chez moi ?"
+    ]
+  },
+  "passerelles": [
+    {
+      "depuis": "SVT",
+      "vers": "Santé, agronomie, environnement",
+      "condition": "Selon les concours, prérequis et places disponibles. SVT n’est pas un diplôme médical."
+    },
+    {
+      "depuis": "SMP",
+      "vers": "Ingénierie, sciences, informatique",
+      "condition": "Selon les prérequis de l’établissement. SMP n’est pas une série informatique."
+    },
+    {
+      "depuis": "SES",
+      "vers": "Gestion, droit, sciences sociales",
+      "condition": "Une formation complémentaire peut être nécessaire pour la comptabilité ou la finance."
+    },
+    {
+      "depuis": "LLA",
+      "vers": "Langues, éducation, communication, arts",
+      "condition": "Des tests de langue ou des exigences de niveau peuvent s’appliquer."
+    },
+    {
+      "depuis": "Séries technologiques",
+      "vers": "Formations techniques et poursuite d’études",
+      "condition": "Ouverture et reconnaissance à confirmer auprès de l’école et des établissements visés."
+    }
+  ],
+  "examens": {
+    "titre": "Examens et baccalauréat",
+    "description": "Le parcours du Nouveau Secondaire conduit au baccalauréat. Les épreuves, les coefficients et les conditions de passage relèvent de la circulaire annuelle du MENFP.",
+    "points": [
+      "Les épreuves historiques 2018-2019 sont des repères, pas le règlement actuel.",
+      "Les matières dominantes d’une série ne constituent pas un horaire officiel.",
+      "Les dates et les pièces à fournir doivent être vérifiées auprès de l’école et du MENFP."
+    ],
+    "source": "MENFP — communications et documents publics"
+  },
+  "ancien_vs_nouveau": {
+    "note": "Transition progressive et inégale. Une école ou une classe peut encore suivre des modalités de l’ancien système ; vérifiez la situation locale avant toute décision.",
+    "lignes": [
+      {
+        "aspect": "Organisation",
+        "ancien": "Cycles et séries organisés selon l’ancien secondaire.",
+        "nouveau": "NS1 à NS4, avec un tronc commun puis une série."
+      },
+      {
+        "aspect": "Entrée",
+        "ancien": "Selon les règles en vigueur au moment du parcours.",
+        "nouveau": "Accès après la 9e année fondamentale, selon la circulaire et l’école."
+      },
+      {
+        "aspect": "Choix de la voie",
+        "ancien": "Séries de l’ancien système.",
+        "nouveau": "Quatre séries générales documentées et cinq séries technologiques annoncées."
+      },
+      {
+        "aspect": "Approche pédagogique",
+        "ancien": "Programmes et examens historiques, avec une place variable aux compétences.",
+        "nouveau": "Approche par compétences affirmée dans les documents de réforme."
+      },
+      {
+        "aspect": "Évaluation",
+        "ancien": "Épreuves et pratiques propres à l’ancien système.",
+        "nouveau": "Baccalauréat au terme du parcours ; circulaire annuelle du MENFP."
+      },
+      {
+        "aspect": "Déploiement",
+        "ancien": "Encore présent dans certains établissements.",
+        "nouveau": "Progressif et inégal selon les écoles et les territoires."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "titre": "MENFP — portail officiel",
+      "type": "Site institutionnel",
+      "url": "https://menfp.gouv.ht/",
+      "consultedAt": "2026-11-14",
+      "note": "Portail du Ministère de l’Éducation nationale et de la Formation professionnelle."
+    },
+    {
+      "titre": "MENFP — communication sur les séries technologiques, 10 septembre 2024",
+      "type": "Communication officielle citée",
+      "url": "https://menfp.gouv.ht/",
+      "consultedAt": "2026-11-14",
+      "note": "Référence mentionnée dans le document de travail fourni. Le lien direct vers la communication n’était pas disponible ; vérifiez sur le portail officiel."
+    },
+    {
+      "titre": "Programmes du Nouveau Secondaire",
+      "type": "Documents de programme cités",
+      "url": "https://menfp.gouv.ht/",
+      "consultedAt": "2026-11-14",
+      "note": "Les documents de programme ne sont pas tous publiés en ligne. Les informations détaillées doivent être confirmées auprès du MENFP."
+    },
+    {
+      "titre": "Direction départementale d’éducation",
+      "type": "Source locale à contacter",
+      "url": "",
+      "consultedAt": "2026-11-14",
+      "note": "Pour vérifier l’ouverture réelle d’une série dans un établissement. Contactez la direction de votre département."
+    },
+    {
+      "titre": "Établissements scolaires",
+      "type": "Source locale à contacter",
+      "url": "",
+      "consultedAt": "2026-11-14",
+      "note": "Chaque école peut préciser son offre, ses frais et ses conditions d’inscription."
+    },
+    {
+      "titre": "Épreuves historiques 2018-2019",
+      "type": "Archive pédagogique",
+      "url": "",
+      "consultedAt": "2026-11-14",
+      "note": "Repères historiques uniquement. Ne remplacent pas la circulaire annuelle du MENFP."
+    }
+  ]
+}

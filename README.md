@@ -1,11 +1,335 @@
-<div align="center">
+# TeknoSpace — orientation scolaire en Haïti
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+> **Frontier (Ayiti AI 2026) : « Agents pour l'économie réelle »**
+> **Thème : « L'IA au-delà des conditions idéales »**
 
-  <h1>Built with AI Studio</h2>
+TeknoSpace aide les élèves du secondaire en Haïti à choisir leur série au Nouveau
+Secondaire, à explorer les universités, les formations et les bourses, et à préparer
+leur avenir — **même sans connexion stable ni courant**. Notre réponse au thème est la
+résilience : le site fonctionne hors ligne (PWA), se resynchronise au retour du réseau,
+et reste léger pour les petits téléphones.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Stack
 
-</div>
+- **Frontend** : React 18 + Vite + Tailwind (`.jsx`), PWA (service worker), 4 langues.
+- **Cartographie (EduMaps)** : MapLibre GL JS (`maplibre-gl`) 2D/3D, géocodage Nominatim, découverte OSM Overpass et itinéraires OSRM.
+- **Backend** : fonctions serverless Vercel (`api/`) — Node (également servies en local via le middleware Vite sur `/api/*`).
+- **Base de données** : Neon PostgreSQL (via `@neondatabase/serverless`).
+- **Auth admin** : cookie httpOnly signé (HMAC-SHA256) + mot de passe haché (`bcryptjs`).
+
+## Comptes
+
+Le compte administrateur initial est créé par le seed avec `ADMIN_USERNAME` et
+`ADMIN_PASSWORD`. Aucun mot de passe administrateur par défaut n’est fourni.
+Définissez un mot de passe aléatoire d’au moins 12 caractères dans l’environnement
+avant d’exécuter le seed; son empreinte est enregistrée dans la base.
+
+---
+
+## Démarrer en local (sans base de données)
+
+Le site fonctionne en **mode démo** (données embarquées + `localStorage`) sans backend :
+
+```bash
+npm install
+npm run dev
+```
+
+Accédez à <http://localhost:3000>. L’espace administrateur est disponible à
+<http://localhost:3000/admin> et la carte interactive à <http://localhost:3000/edumaps> (ou `/carte`).
+En mode démo, les modifications restent locales au navigateur et ne sont pas enregistrées
+dans une base de données.
+
+## Brancher la base de données (persistance réelle)
+
+### 1. Créer la base Neon
+
+1. Dans Vercel, ouvrez le projet, puis **Storage** → **Create Database** → **Neon**.
+2. Vérifiez que la variable `DATABASE_URL` est disponible pour le projet.
+3. Récupérez sa valeur avec `vercel env pull` ou depuis le tableau de bord Vercel.
+
+### 2. Configurer l'environnement local
+
+```bash
+Copy-Item .env.example .env
+# renseignez DATABASE_URL, SESSION_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD
+```
+
+### 3. Exécuter le seed
+
+Le seed crée les tables, initialise le compte administrateur avec les variables
+`ADMIN_USERNAME` et `ADMIN_PASSWORD`, puis insère les filières et les ressources
+depuis `src/data/demo/*.json`. Le mot de passe doit comporter au moins 12 caractères
+et est haché avant son enregistrement. Le seed est **idempotent** : le contenu est
+actualisé, mais le mot de passe d’un compte déjà existant n’est pas écrasé.
+
+```bash
+npm run seed
+# ou définissez DATABASE_URL et ADMIN_PASSWORD avant d'exécuter le script
+```
+
+### 4. Relancer
+
+```bash
+vercel dev   # exécute les fonctions api/ en local avec ton .env
+```
+
+Quand `/api/health` renvoie `{ "ok": true }`, le frontend bascule automatiquement du
+mode démo vers le backend réel : les données viennent de la base et les modifications
+admin sont persistantes.
+
+> **Basculer vers Turso** (SQLite compatible) est possible en remplaçant l'adaptateur
+> `server/db.js` par `@libsql/client` ; la logique reste identique. Neon est retenu ici
+> car c'est l'intégration Vercel la plus documentée.
+
+---
+
+## Déployer sur Vercel
+
+1. Poussez la branche du projet sur GitHub.
+2. Dans Vercel, sélectionnez **Add New Project**, puis importez le dépôt.
+3. Vérifiez que le framework **Vite** est détecté; `vercel.json` configure le build.
+4. Configurez les variables d’environnement :
+   - `DATABASE_URL` (créée par l'intégration Neon)
+   - `SESSION_SECRET` (valeur aléatoire d’au moins 32 caractères)
+   - `GEMINI_API_KEY` (optionnel, pour l'assistant IA)
+5. Définissez `ADMIN_USERNAME` et un `ADMIN_PASSWORD` aléatoire d’au moins 12 caractères
+   dans l’environnement utilisé pour le seed.
+6. Déployez, puis exécutez le seed **une fois** avec `DATABASE_URL` et `ADMIN_PASSWORD`
+   configurés : `npm run seed`.
+7. Vérifiez `/api/health` sur le domaine du projet; la réponse doit indiquer `"ok": true`.
+
+> 💡 Le seed peut être relancé pour actualiser le contenu de départ sans écraser un mot de passe existant.
+> Pour la démonstration, conservez également une version locale (`npm run dev`) comme solution de secours.
+
+---
+
+## Structure du projet
+
+```
+api/                     # Fonctions serverless Vercel (backend)
+  health.js              #   état de la base (public)
+  auth/                  #   login, logout, me, change-password
+  filieres.js            #   GET public + PUT admin (document complet)
+  resources.js           #   GET catalogue + POST admin
+  resources/[id].js      #   GET/PUT/DELETE d'une ressource
+  resources/categories.js
+  team.js                #   équipe (GET public + CRUD admin)
+  admin/                 #   stats, audit, users
+  chat.js                #   assistant IA (Gemini, clé côté serveur)
+server/                  # Code partagé (non servi)
+  db.js                  #   adaptateur Neon (pool)
+  auth.js                #   session HMAC + bcrypt
+  content.js             #   lecture/écriture des documents JSONB
+  schema.sql             #   schéma PostgreSQL
+  audit.js, http.js, config.js
+scripts/
+  seed.mjs               # Crée tables + seed (admin + contenu)
+src/
+  components/
+    edumaps/             # EduMapsCanvas, Sidebar, Search, Sheet, CompareModal, NavigationHud
+  data/
+    demo/*.json          # données de seed (filières + ressources)
+    edumaps/             # départements, catégories, 54 établissements en Haïti
+  lib/
+    api.js               # bascule auto online/offline
+    httpApi.js           # client HTTP réel (avec repli démo)
+    demoApi.js           # mode hors ligne (localStorage)
+    resourceShape.js     # forme canonique d'une ressource (partagée)
+    edumaps/             # géocodage Nominatim, style MapLibre, routage OSRM, favoris
+  pages/
+    Home.jsx             # page d'atterrissage (Horizon IA)
+    EduMaps.jsx          # carte interactive 2D/3D des établissements (Haïti)
+    Admin.jsx            # espace administrateur
+```
+
+## Réutilisation du code et inventaire Edupath AI
+
+TeknoSpace s’appuie sur une première application d’orientation scolaire appelée
+**Edupath AI**, conçue pour les élèves du secondaire en Haïti. Avec l’autorisation
+de ses auteurs, nous avons repris et adapté son socle frontend, son interface, ses
+composants, ses contenus pédagogiques, ses données locales, ses recommandations,
+ses traductions et ses ressources PWA. La marque et les textes visibles ont été
+adaptés à TeknoSpace.
+
+L’inventaire ci-dessous recense **tous les fichiers suivis par Git dans la base
+Edupath AI au moment de la reprise**. Il décrit le projet source, pas une promesse
+que chaque fichier a été intégré tel quel : le frontend a servi de base, tandis
+que les éléments liés à l’ancien serveur et à ses comptes ont été remplacés ou
+adaptés à l’architecture actuelle de TeknoSpace. Les dépendances installées
+(`node_modules`), les fichiers compilés (`dist`) et les fichiers locaux non suivis
+par Git ne font pas partie de cet inventaire.
+
+```text
+.
+├── .env.demo
+├── .env.example
+├── .env.production
+├── .gitignore
+├── README.md
+├── index.html
+├── knowledge_repertoire.md
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── system_prompt.md
+├── tailwind.config.js
+├── vercel.json
+├── vite.config.js
+├── api/
+│   └── chat.js
+├── public/
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon.svg
+│   ├── manifest.webmanifest
+│   ├── robots.txt
+│   └── sw.js
+├── scripts/
+│   ├── knowledge-add.mjs
+│   └── knowledge-check.mjs
+├── server/
+│   ├── agent/
+│   │   ├── index.js
+│   │   ├── llm.js
+│   │   ├── systemPrompt.js
+│   │   └── tools.js
+│   ├── app.js
+│   ├── config.js
+│   ├── data/
+│   │   ├── filieres.json
+│   │   └── resources.json
+│   ├── db.js
+│   ├── index.js
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── validation.js
+│   ├── routes/
+│   │   ├── admin.js
+│   │   ├── auth.js
+│   │   ├── chat.js
+│   │   ├── documents.js
+│   │   ├── filieres.js
+│   │   ├── resources.js
+│   │   └── test.js
+│   ├── seed.js
+│   ├── services/
+│   │   ├── documents.js
+│   │   ├── importExport.js
+│   │   ├── resources.js
+│   │   ├── searchIndex.js
+│   │   ├── seed.js
+│   │   ├── series.js
+│   │   ├── sessions.js
+│   │   └── users.js
+│   ├── storage/
+│   │   └── .gitkeep
+│   └── tests/
+│       ├── access.test.js
+│       └── test-mode-off.test.js
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── components/
+    │   ├── Badge.jsx
+    │   ├── ChatWidget.jsx
+    │   ├── CollapsibleSection.jsx
+    │   ├── DisclaimerBanner.jsx
+    │   ├── EmptyState.jsx
+    │   ├── ErrorBoundary.jsx
+    │   ├── FilieresSubnav.jsx
+    │   ├── LanguageSwitcher.jsx
+    │   ├── Layout.jsx
+    │   ├── LoadingState.jsx
+    │   ├── Logo.jsx
+    │   ├── Modal.jsx
+    │   ├── PageHeader.jsx
+    │   ├── ProgressRing.jsx
+    │   ├── ResourceCard.jsx
+    │   ├── SeriesCard.jsx
+    │   ├── TestModeBanner.jsx
+    │   ├── TestModeEntry.jsx
+    │   ├── admin/
+    │   │   ├── ResourceFormModal.jsx
+    │   │   └── SeriesFormModal.jsx
+    │   └── chat/
+    │       ├── ChatPanel.jsx
+    │       └── MarkdownLite.jsx
+    ├── context/
+    │   └── AppContext.jsx
+    ├── data/
+    │   ├── demo.js
+    │   ├── demo/
+    │   │   ├── filieres.json
+    │   │   └── resources.json
+    │   └── scoring.js
+    ├── i18n/
+    │   ├── en.js
+    │   ├── es.js
+    │   ├── fr.js
+    │   └── ht.js
+    ├── lib/
+    │   ├── api.js
+    │   ├── chatAgentClient.js
+    │   ├── chatClient.js
+    │   ├── demoApi.js
+    │   ├── demoChat.js
+    │   ├── demoDocuments.js
+    │   ├── demoStore.js
+    │   ├── display.js
+    │   ├── journey.js
+    │   ├── search.js
+    │   └── storage.js
+    ├── pages/
+    │   ├── AdminResources.jsx
+    │   ├── Assessment.jsx
+    │   ├── Assistant.jsx
+    │   ├── Auth.jsx
+    │   ├── BeforeStart.jsx
+    │   ├── ChangePassword.jsx
+    │   ├── Chat.jsx
+    │   ├── Dashboard.jsx
+    │   ├── FiliereChooser.jsx
+    │   ├── FiliereComparator.jsx
+    │   ├── FiliereDetail.jsx
+    │   ├── FiliereGuide.jsx
+    │   ├── FiliereGuideSummary.jsx
+    │   ├── FiliereOldNew.jsx
+    │   ├── FiliereOverview.jsx
+    │   ├── FilierePedagogique.jsx
+    │   ├── FiliereSources.jsx
+    │   ├── FiliereTech.jsx
+    │   ├── Help.jsx
+    │   ├── Home.jsx
+    │   ├── MesPistes.jsx
+    │   ├── MyDocuments.jsx
+    │   ├── MyPath.jsx
+    │   ├── NotFound.jsx
+    │   ├── Onboarding.jsx
+    │   ├── Privacy.jsx
+    │   ├── Profile.jsx
+    │   ├── Progress.jsx
+    │   ├── ResourceDetail.jsx
+    │   └── Resources.jsx
+    └── theme/
+        └── theme.css
+```
+
+## EduMaps Haïti (`/edumaps` et `/carte`)
+
+- **Carte 2D/3D** : propulsée par MapLibre GL JS avec verrouillage géographique sur Haïti et worker local compatible Vite dev/build.
+- **Catalogue & filtres** : 10 départements, 10 catégories et 54 établissements (statut vérifié, partiel ou à vérifier).
+- **Découverte & navigation** : recherche Nominatim, points d'intérêt OSM Overpass, calcul d'itinéraires multi-modes OSRM avec guidage pas à pas, comparateur, favoris locaux et partage.
+
+## Sources des données
+
+- **Filières** : SVT, SMP, SES, LLA (documentées) ; STI, STT, STDR, STMS, SI (annoncées
+  par le MENFP en sept. 2024). Source : MENFP <https://menfp.gouv.ht/>.
+- **Ressources** : universités, formations, bourses, emploi — datées et sourcées
+  (vérifiées le 08/11/2026).
+
+Règle de transparence : on n'invente ni frais, ni dates, ni promesses d'admission.
+Chaque ressource affiche sa source et sa date de vérification ; en cas de doute, le
+site renvoie vers le MENFP et les établissements.

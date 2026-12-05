@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public orientation profile for a TeknoSpace student without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "commune": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "academicNotes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "langue": {
+          "type": "string",
+          "enum": ["fr", "ht", "en", "es"],
+          "maxLength": 4
+        },
+        "interests": {
+          "type": "array",
+          "description": "Bounded list of student study interests (max 12)."
+        },
+        "goals": {
+          "type": "array",
+          "description": "Bounded list of student career/study goals (max 12)."
+        },
+        "constraints": {
+          "type": "array",
+          "description": "Bounded list of student study constraints (max 12)."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "firstName", "langue", "authProvider", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII record for an authenticated user (email and verification status).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "emailVerified", "updatedAt"]
+    },
+    "UserJourneyPreferences": {
+      "title": "UserJourneyPreferences",
+      "description": "Synced orientation journey selections (saved series, compared series, checklist).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedSeriesIds": {
+          "type": "array",
+          "description": "Bounded list of saved series IDs (max 12)."
+        },
+        "comparedSeriesIds": {
+          "type": "array",
+          "description": "Bounded list of compared series IDs (max 3)."
+        },
+        "checklistIds": {
+          "type": "array",
+          "description": "Bounded list of completed guide checklist items (max 30)."
+        },
+        "savedResourceIds": {
+          "type": "array",
+          "description": "Bounded list of saved resource IDs (max 30)."
+        },
+        "edumapsFavoriteIds": {
+          "type": "array",
+          "description": "Bounded list of favorite EduMaps establishment IDs (max 30)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "UserAssessmentPreferences": {
+      "title": "UserAssessmentPreferences",
+      "description": "Synced orientation assessment responses and top recommended series.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Bounded list of chosen subjects (max 12)."
+        },
+        "interests": {
+          "type": "array",
+          "description": "Bounded list of chosen interests (max 12)."
+        },
+        "constraints": {
+          "type": "array",
+          "description": "Bounded list of chosen constraints (max 12)."
+        },
+        "goal": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "recommendedSeriesIds": {
+          "type": "array",
+          "description": "Bounded list of recommended series IDs (max 12)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "level", "completedAt", "subjects", "interests", "constraints", "goal", "region", "recommendedSeriesIds", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Help and support ticket submitted by a verified student and triaged by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"],
+          "maxLength": 16
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "senderName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student orientation profile (non-PII fields only)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII subcollection storing email and verification metadata."
+    },
+    "/users/{userId}/preferences/{docId}": {
+      "schema": { "$ref": "#/entities/UserJourneyPreferences" },
+      "description": "Owner-only synced orientation journey selections and assessment preferences."
+    },
+    "/support_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Student support requests readable by owner and triaged by admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Read-only RBAC admin membership lookup keyed by Firebase UID."
+    }
+  }
+}
