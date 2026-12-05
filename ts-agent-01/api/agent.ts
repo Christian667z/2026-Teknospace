@@ -231,9 +231,15 @@ export default async function agentHandler(req: ExpressLikeRequest, res: Express
     })
     sendJson(res, 200, result)
   } catch (error) {
+    const rawName = error instanceof Error ? error.name : ''
     const rawMsg = error instanceof Error ? error.message : 'Erreur interne'
+    const errStatus =
+      typeof (error as { status?: unknown })?.status === 'number' ? (error as { status: number }).status : 0
     const canFallbackLocal =
-      /API_KEY_INVALID|PERMISSION_DENIED|401|403|NO_LLM_CONFIGURED|RESOURCE_EXHAUSTED|429|MODEL_NOT_FOUND|NOT_FOUND|fetch failed|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|AbortError|timeout/i.test(
+      rawName === 'AbortError' ||
+      rawName === 'TimeoutError' ||
+      [400, 401, 403, 404, 429, 500, 502, 503, 504].includes(errStatus) ||
+      /API_KEY_INVALID|PERMISSION_DENIED|UNAVAILABLE|INVALID_ARGUMENT|401|403|429|500|502|503|504|NO_LLM_CONFIGURED|RESOURCE_EXHAUSTED|MODEL_NOT_FOUND|NOT_FOUND|fetch failed|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|AbortError|aborted|timeout/i.test(
         rawMsg,
       )
 

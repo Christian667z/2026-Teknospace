@@ -64,7 +64,7 @@ export async function streamChat(message, callbacks = {}, signal, options = {}) 
   }
 
   if (!response.ok) {
-    if (response.status === 503 || response.status === 404) {
+    if (response.status === 502 || response.status === 503 || response.status === 504 || response.status === 404) {
       return demoStreamChat(message, callbacks, signal, { skipRemote: true })
     }
     let data

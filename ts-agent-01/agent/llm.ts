@@ -7,6 +7,7 @@
 import type { Content, FunctionDeclaration, Part } from '@google/genai'
 import {
   createGeminiClient,
+  FAST_GEMINI_MODEL,
   isGeminiConfigured,
   loadGenAiSdk,
   resolveGeminiModel,
@@ -30,7 +31,7 @@ export interface LlmToolCall {
 
 export type LlmMessage =
   | { role: 'user'; content: string }
-  | { role: 'assistant'; content: string; toolCalls?: LlmToolCall[] }
+  | { role: 'assistant'; content: string; toolCalls?: LlmToolCall[]; rawParts?: unknown[] }
   | { role: 'tool'; toolCallId: string; name: string; content: string }
 
 export interface LlmTurnInput {
@@ -45,6 +46,7 @@ export interface LlmTurnInput {
 export interface LlmTurnOutput {
   text: string
   toolCalls: LlmToolCall[]
+  rawParts?: unknown[]
   provider: string
   modelUsed: string
 }
@@ -178,21 +180,25 @@ async function callOpenAiCompatible(input: LlmTurnInput): Promise<LlmTurnOutput>
 // Exécute un tour via le SDK @google/genai (chargé paresseusement pour économiser ~21 Mo de RAM hors appels Gemini).
 async function callGeminiSdk(input: LlmTurnInput): Promise<LlmTurnOutput> {
   const [{ ThinkingLevel }, ai] = await Promise.all([loadGenAiSdk(), createGeminiClient()])
-  const model = resolveGeminiModel(input.model)
+  const primaryModel = resolveGeminiModel(input.model)
 
   const contents: Content[] = []
   for (const msg of input.messages) {
     if (msg.role === 'user') {
       contents.push({ role: 'user', parts: [{ text: msg.content }] })
     } else if (msg.role === 'assistant') {
-      const parts: Part[] = []
-      if (msg.content) parts.push({ text: msg.content })
-      if (msg.toolCalls) {
-        for (const call of msg.toolCalls) {
-          parts.push({ functionCall: { name: call.name, args: call.args } })
+      if (Array.isArray(msg.rawParts) && msg.rawParts.length > 0) {
+        contents.push({ role: 'model', parts: msg.rawParts as Part[] })
+      } else {
+        const parts: Part[] = []
+        if (msg.content) parts.push({ text: msg.content })
+        if (msg.toolCalls) {
+          for (const call of msg.toolCalls) {
+            parts.push({ functionCall: { name: call.name, args: call.args } })
+          }
         }
+        if (parts.length > 0) contents.push({ role: 'model', parts })
       }
-      if (parts.length > 0) contents.push({ role: 'model', parts })
     } else if (msg.role === 'tool') {
       let parsedResponse: Record<string, unknown> = { data: msg.content }
       try {
@@ -221,47 +227,70 @@ async function callGeminiSdk(input: LlmTurnInput): Promise<LlmTurnOutput> {
     parametersJsonSchema: tool.parameters,
   }))
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS)
-  const onParentAbort = () => controller.abort()
-  input.signal?.addEventListener('abort', onParentAbort, { once: true })
+  const runOnce = async (targetModel: string, timeoutMs: number): Promise<LlmTurnOutput> => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeoutMs)
+    const onParentAbort = () => controller.abort()
+    input.signal?.addEventListener('abort', onParentAbort, { once: true })
 
-  const thinkingLevel = resolveThinkingLevel(model, ThinkingLevel)
+    const thinkingLevel = resolveThinkingLevel(targetModel, ThinkingLevel)
+
+    try {
+      const response = await ai.models.generateContent({
+        model: targetModel,
+        contents,
+        config: {
+          systemInstruction: input.systemPrompt,
+          maxOutputTokens: input.maxTokens,
+          ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
+          abortSignal: controller.signal,
+          ...(functionDeclarations.length > 0 ? { tools: [{ functionDeclarations }] } : {}),
+        },
+      })
+
+      const parts = response.candidates?.[0]?.content?.parts || []
+      const toolCalls: LlmToolCall[] = (response.functionCalls || []).map((call, idx) => ({
+        id: call.id || `gem_${idx + 1}`,
+        name: String(call.name || ''),
+        args: (call.args as Record<string, unknown>) || {},
+      }))
+
+      const textFromParts = parts
+        .map((p) => (typeof (p as { text?: string }).text === 'string' ? (p as { text: string }).text : ''))
+        .join('')
+        .trim()
+
+      return {
+        text: textFromParts || String(response.text || '').trim(),
+        toolCalls: toolCalls.filter((c) => Boolean(c.name)),
+        ...(parts.length > 0 ? { rawParts: parts } : {}),
+        provider: 'gemini',
+        modelUsed: targetModel,
+      }
+    } finally {
+      clearTimeout(timer)
+      input.signal?.removeEventListener('abort', onParentAbort)
+    }
+  }
 
   try {
-    const response = await ai.models.generateContent({
-      model,
-      contents,
-      config: {
-        systemInstruction: input.systemPrompt,
-        maxOutputTokens: input.maxTokens,
-        ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
-        abortSignal: controller.signal,
-        ...(functionDeclarations.length > 0 ? { tools: [{ functionDeclarations }] } : {}),
-      },
-    })
-
-    const toolCalls: LlmToolCall[] = (response.functionCalls || []).map((call, idx) => ({
-      id: call.id || `gem_${idx + 1}`,
-      name: String(call.name || ''),
-      args: (call.args as Record<string, unknown>) || {},
-    }))
-
-    const parts = response.candidates?.[0]?.content?.parts || []
-    const textFromParts = parts
-      .map((p) => (typeof (p as { text?: string }).text === 'string' ? (p as { text: string }).text : ''))
-      .join('')
-      .trim()
-
-    return {
-      text: textFromParts || String(response.text || '').trim(),
-      toolCalls: toolCalls.filter((c) => Boolean(c.name)),
-      provider: 'gemini',
-      modelUsed: model,
+    const primaryTimeout = primaryModel === FAST_GEMINI_MODEL ? LLM_TIMEOUT_MS : 12_000
+    return await runOnce(primaryModel, primaryTimeout)
+  } catch (err) {
+    if (input.signal?.aborted || primaryModel === FAST_GEMINI_MODEL) {
+      throw err
     }
-  } finally {
-    clearTimeout(timer)
-    input.signal?.removeEventListener('abort', onParentAbort)
+    const status = Number((err as { status?: unknown })?.status || 0)
+    const msg = err instanceof Error ? err.message : ''
+    const isTransient =
+      (err instanceof Error && err.name === 'AbortError') ||
+      status === 503 ||
+      status === 429 ||
+      /UNAVAILABLE|RESOURCE_EXHAUSTED|503|429|aborted|timeout|high demand/i.test(msg)
+    if (!isTransient) {
+      throw err
+    }
+    return runOnce(FAST_GEMINI_MODEL, LLM_TIMEOUT_MS)
   }
 }
 

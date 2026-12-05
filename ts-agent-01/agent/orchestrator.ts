@@ -156,9 +156,7 @@ export function deduplicateSources(sources: AgentSource[]): AgentSource[] {
 // Sélectionne le modèle gratuit adapté à la tâche lorsque l'élève choisit le routage automatique.
 function selectTaskModel(settings: AgentSettings): string {
   if (settings.limites.modele === 'auto') {
-    return settings.ton.mode === 'direct' && settings.ton.longueur === 'courte'
-      ? 'gemini-3.1-flash-lite'
-      : 'gemini-4-hydrogen'
+    return 'gemini-3.1-flash-lite'
   }
   return settings.limites.modele
 }
@@ -208,6 +206,7 @@ export async function runAgentOrchestrator(input: OrchestratorInput): Promise<Ag
       role: 'assistant',
       content: turnOutput.text || '',
       toolCalls: turnOutput.toolCalls,
+      ...(turnOutput.rawParts ? { rawParts: turnOutput.rawParts } : {}),
     })
 
     for (const call of turnOutput.toolCalls) {

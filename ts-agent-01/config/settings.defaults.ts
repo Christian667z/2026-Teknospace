@@ -95,8 +95,8 @@ export const DEFAULT_SETTINGS: AgentSettings = {
     messagesMaxParSession: 30,
     // [TSA:EDIT-HERE] Plafond de tokens générés par réponse pour préserver la bande passante et le quota.
     tokensMaxReponse: 900,
-    // [TSA:EDIT-HERE] Identifiant du modèle par défaut utilisé par le client LLM serveur.
-    modele: 'gemini-4-hydrogen',
+    // [TSA:EDIT-HERE] Identifiant du modèle par défaut utilisé par le client LLM serveur ('auto' privilégie la réactivité gratuite).
+    modele: 'auto',
     // [TSA:EDIT-HERE] Nombre maximal de passages extraits de brain.db par requête (sobriété mémoire & tokens).
     maxPassages: 4,
     // [TSA:EDIT-HERE] Taille maximale (en caractères) de chaque passage renvoyé par search_brain.

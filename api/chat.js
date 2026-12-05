@@ -37,7 +37,7 @@ function envNumber(name, fallback, max) {
   if (!Number.isFinite(value) || value <= 0) return fallback
   return Math.min(Math.round(value), max)
 }
-const TIMEOUT_MS = envNumber('CHAT_TIMEOUT_MS', 25000, 28000)
+const TIMEOUT_MS = envNumber('CHAT_TIMEOUT_MS', 45000, 55000)
 const MAX_RATE_BUCKETS = 2000
 const rateBuckets = new Map()
 
@@ -69,9 +69,9 @@ const ROLE_INSTRUCTIONS = {
   revision: 'Posture active : Coach de révision Bac — propose une fiche synthétique claire, des points clés à mémoriser et un petit exercice d’entraînement.',
 }
 
-function modelName(requestedModel = '', role = 'orientation') {
-  if (requestedModel === 'auto') {
-    return role === 'direct' ? FAST_GEMINI_MODEL : resolveGeminiModel()
+function modelName(requestedModel = '', _role = 'orientation') {
+  if (!requestedModel || requestedModel === 'auto') {
+    return FAST_GEMINI_MODEL
   }
   return resolveGeminiModel(requestedModel)
 }
@@ -314,14 +314,49 @@ export default async function handler(req, res) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS)
   const [{ ThinkingLevel }, ai] = await Promise.all([loadGenAiSdk(), createGeminiClient()])
-  const model = modelName(req.body?.model, role)
-  const thinkingLevel = resolveThinkingLevel(model, ThinkingLevel)
+  let model = modelName(req.body?.model, role)
   const contents = buildContents(req.body)
-  const config = buildConfig(langue, profile, controller.signal, thinkingLevel, role)
+
+  const callGenerateWithFailover = async (isStream) => {
+    const exec = async (targetModel, abortSignal) => {
+      const thinkingLevel = resolveThinkingLevel(targetModel, ThinkingLevel)
+      const config = buildConfig(langue, profile, abortSignal, thinkingLevel, role)
+      return isStream
+        ? ai.models.generateContentStream({ model: targetModel, contents, config })
+        : ai.models.generateContent({ model: targetModel, contents, config })
+    }
+
+    if (model === FAST_GEMINI_MODEL) {
+      return exec(model, controller.signal)
+    }
+
+    const primaryController = new AbortController()
+    const primaryTimer = setTimeout(() => primaryController.abort(), 12000)
+    const onParentAbort = () => primaryController.abort()
+    controller.signal.addEventListener('abort', onParentAbort, { once: true })
+    try {
+      return await exec(model, primaryController.signal)
+    } catch (err) {
+      if (controller.signal.aborted) throw err
+      const status = Number(err?.status || err?.statusCode || 0)
+      const msg = String(err?.message || '')
+      const isTransient =
+        err?.name === 'AbortError' ||
+        status === 503 ||
+        status === 429 ||
+        /UNAVAILABLE|RESOURCE_EXHAUSTED|503|429|aborted|timeout|high demand/i.test(msg)
+      if (!isTransient) throw err
+      model = FAST_GEMINI_MODEL
+      return exec(FAST_GEMINI_MODEL, controller.signal)
+    } finally {
+      clearTimeout(primaryTimer)
+      controller.signal.removeEventListener('abort', onParentAbort)
+    }
+  }
 
   try {
     if (!wantsStream) {
-      const response = await ai.models.generateContent({ model, contents, config })
+      const response = await callGenerateWithFailover(false)
       const text = typeof response?.text === 'string' ? response.text.trim() : ''
       if (text.length < 10) {
         refuse(res, 502, 'Réponse du modèle vide.', 'EMPTY')
@@ -338,7 +373,7 @@ export default async function handler(req, res) {
       return
     }
 
-    const stream = await ai.models.generateContentStream({ model, contents, config })
+    const stream = await callGenerateWithFailover(true)
 
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
